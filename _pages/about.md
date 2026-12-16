@@ -49,7 +49,7 @@ You are a postdoctoral researcher or looking for a PhD position and are interest
 <table> <style>table, th, td {border: transparent;}</style>
 <tr>
 <td style="width:70%;" align="justify" valign="middle"><font size="4"><b>December 2026</b></font><br/><font size="1"><br/></font><font size="4">
-We wrapped up the year with our group’s Christmas celebration. André received one of the 2026 <a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt">Research Awards from the Dr. Otto Röhm-Gedächtnisstiftung</a>! </font></td>
+Rafael Neves from the <a href="https://sites.google.com/view/cmnunes/home">Nunes group</a> visited us for some EPR experiments. We wrapped up the year with our group’s Christmas celebration. André received one of the 2026 <a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt">Research Awards from the Dr. Otto Röhm-Gedächtnisstiftung</a>! </font></td>
 <td style="width:30%;" align="center" valign="middle"><a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt"><img src="https://AKEckhardt.github.io/images/news49.jpg" alt="Link" width="65%" height="auto%"/></a><br/></td>
 </tr>
 <tr>
