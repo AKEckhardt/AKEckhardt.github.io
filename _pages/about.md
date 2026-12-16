@@ -48,8 +48,13 @@ You are a postdoctoral researcher or looking for a PhD position and are interest
 <font size="5"><b>News</b></font><font size="2"><br/></font>
 <table> <style>table, th, td {border: transparent;}</style>
 <tr>
+<td style="width:70%;" align="justify" valign="middle"><font size="4"><b>December 2026</b></font><br/><font size="1"><br/></font><font size="4">
+We wrapped up the year with our group’s Christmas celebration. André received one of the 2026 <a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt">Research Awards from the Dr. Otto Röhm-Gedächtnisstiftung</a>! </font></td>
+<td style="width:30%;" align="center" valign="middle"><a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt"><img src="https://AKEckhardt.github.io/images/news49.jpg" alt="Link" width="65%" height="auto%"/></a><br/></td>
+</tr>
+<tr>
 <td style="width:70%;" align="justify" valign="middle"><font size="4"><b>November 2026</b></font><br/><font size="1"><br/></font><font size="4">
-André submitted his habilitation thesis, marking the next step in his academic career. Mika's paper is finally <a href="https://doi.org/10.1002/chem.71865">online</a>. Additionally, members of our group attended the RESOLV Autumn Workshops, engaging in stimulating scientific discussions and exchanging ideas with fellow researchers.</font></td>
+André has officially submitted his habilitation thesis, marking a major step forward in his academic career. He was also invited to give a talk at a GDCh Colloquium in Bremen, where he had the chance to reconnect with old friends and establish new collaborations. Meanwhile, Mika’s latest paper is finally published <a href="https://doi.org/10.1002/chem.71865">online</a>. Additionally, members of our team recently attended the RESOLV Autumn Workshops, engaging in stimulating scientific discussions and exchanging ideas with fellow researchers. </font></td>
 <td style="width:30%;" align="center" valign="middle"><a href="https://doi.org/10.1002/chem.71865"><img src="https://AKEckhardt.github.io/images/news48.jpg" alt="Link" width="65%" height="auto%"/></a><br/></td>
 </tr>
 <tr>
