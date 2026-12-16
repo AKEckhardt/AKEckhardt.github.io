@@ -38,8 +38,7 @@ Education
 	* Thesis: "Sweet Life – Reactivity of Novel Carbenes in Tunneling and Sugar Forming Reactions" (summa cum laude)
 	* 04/2019: Visiting Researcher at <b>University of Coimbra</b>, Coimbra, Portugal,<br/>
 	Advisors: Prof. [Rui Fausto](http://www.qui.uc.pt/~rfausto/homepage/), [Cláudio M. Nunes](https://sites.google.com/view/cmnunes), PhD and Dr. hab. [Igor D. Reva](http://www.qui.uc.pt/~reva/)
-	* 08/2018 - 10/2018 and 08/2019 - 09/2019: Visiting Researcher at <b>University of Hawaiʻi at Mānoa</b> (UHM), Honolulu, HI, USA,<br/>
-	Advisor: Prof. Dr. [Ralf I. Kaiser](https://uhmreactiondynamics.org/)
+	* 08/2018 - 10/2018 and 08/2019 - 09/2019: Visiting Researcher at <b>University of Hawaiʻi at Mānoa</b> (UHM), Honolulu, HI, USA, Advisor: Prof. Dr. [Ralf I. Kaiser](https://uhmreactiondynamics.org/)
 * M. Sc. in Chemistry, 2014 - 2016
 * B. Sc. in Chemistry, 2011 - 2014<br/>
 
