@@ -128,9 +128,9 @@ main{border-bottom:1px solid var(--rule)}
 <link rel="stylesheet" href="/assets/lib/fontawesome-free/css/all.min.css">
 <link rel="stylesheet" href="/_styles/classic-publications.css?v=cards28">
 <link rel="stylesheet" href="/_styles/lab-news.css?v=cards28">
-<link rel="stylesheet" href="/assets/logo-animation/motion.css?v=ring28">
+<link rel="stylesheet" href="/assets/logo-animation/motion.css?v=ring29">
 <script defer src="/assets/logo-animation/gsap.min.js"></script>
-<script defer src="/assets/logo-animation/motion.js?v=ring28"></script>
+<script defer src="/assets/logo-animation/motion.js?v=ring29"></script>
 
 <style>
 main{border:0}
@@ -205,10 +205,46 @@ main .row h2:after{content:"";display:block;width:44px;height:3px;margin-top:10p
 }
 </style>
 <meta name="google-site-verification" content="TQkx8ERWO_h7fuyAZhqDQAYa2UESFi3yL44EOsEmGXc">
+<link rel="stylesheet" href="/assets/theme.css?v=1">
+<script>
+  /* Follows the light or dark setting of the device until the ring in the header is clicked. */
+  function eckhardtDark() {
+    let choice = null;
+    try { choice = localStorage.getItem('eckhardt-theme'); } catch {}
+    return choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  document.documentElement.dataset.dark = String(eckhardtDark());
+</script>
 </head>
 <body>
   <header>
-  <a class="brand" href="/"><img class="ring" src="/images/favicon.svg" alt="" width="43" height="43">Eckhardt Lab</a>
+  <div class="brand"><button type="button" class="ring-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark"><svg class="ring" aria-hidden="true" viewBox="0 0 64 64" width="43" height="43"><path class="right" fill="#639ca6" transform="rotate(0 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/><path class="right" fill="#795965" transform="rotate(90 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/><path fill="#d7c3ae" transform="rotate(180 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/><path fill="#a7c4b8" transform="rotate(270 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/></svg></button><a href="/">Eckhardt Lab</a></div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector('.ring-toggle');
+      const device = matchMedia('(prefers-color-scheme: dark)');
+      const show = dark => {
+        root.dataset.dark = String(dark);
+        button.setAttribute('aria-pressed', String(dark));
+      };
+      show(root.dataset.dark === 'true');
+      button.addEventListener('click', () => {
+        const dark = root.dataset.dark !== 'true';
+        show(dark);
+        /* Only a choice that differs from the device is remembered. */
+        try {
+          if (dark === device.matches) localStorage.removeItem('eckhardt-theme');
+          else localStorage.setItem('eckhardt-theme', dark ? 'dark' : 'light');
+        } catch {}
+      });
+      /* The device, other open tabs and pages from the back button. */
+      const sync = () => show(eckhardtDark());
+      device.addEventListener('change', sync);
+      addEventListener('storage', sync);
+      addEventListener('pageshow', event => event.persisted && sync());
+    })();
+  </script>
   <script>
     (() => {
       const ring = document.querySelector('.brand .ring');
@@ -616,13 +652,13 @@ for (const paper of document.querySelectorAll('.year-group .classic-paper, .pape
 <section class="funding" aria-labelledby="funding-title">
   <div class="row"><h2 id="funding-title">Funding</h2></div>
   <div class="funders">
-    <a class="wide-logo" href="https://erc.europa.eu/homepage"><img width="1000" height="429" loading="lazy" src="/images/ERC-EU.webp" alt="Funded by the European Union – European Research Council"></a>
+    <a class="wide-logo" href="https://erc.europa.eu/homepage"><img class="on-light" width="1000" height="429" loading="lazy" src="/images/ERC-EU.webp" alt="Funded by the European Union – European Research Council"><img class="on-dark" width="1000" height="429" loading="lazy" src="/images/dark/ERC-EU.webp" alt="Funded by the European Union – European Research Council"></a>
     <a href="https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"><img width="480" height="281" loading="lazy" src="/images/news19.jpg" alt="DFG – Emmy Noether Programme"></a>
-    <a href="https://www.vci.de/fonds/stipendien/liebig-stipendium/seiten.jsp"><img width="920" height="588" loading="lazy" src="/images/FCI.webp" alt="Fonds der Chemischen Industrie – Liebig Fellowship"></a>
-    <span><img width="1198" height="248" loading="lazy" src="/images/BI.jpg" alt="Boehringer Ingelheim Stiftung"></span>
-    <a class="wide-logo" href="https://www.solvation.de/"><img width="768" height="250" loading="lazy" src="/images/news5.webp" alt="RESOLV"></a>
-    <a href="https://www.daad.de/de/"><img width="744" height="237" loading="lazy" src="/images/news22.webp" alt="DAAD"></a>
-    <a href="https://www.humboldt-foundation.de/"><img width="300" height="148" loading="lazy" src="/images/Humboldt.webp" alt="Alexander von Humboldt Foundation"></a>
+    <a href="https://www.vci.de/fonds/stipendien/liebig-stipendium/seiten.jsp"><img class="on-light" width="920" height="588" loading="lazy" src="/images/FCI.webp" alt="Fonds der Chemischen Industrie – Liebig Fellowship"><img class="on-dark" width="920" height="588" loading="lazy" src="/images/dark/FCI.webp" alt="Fonds der Chemischen Industrie – Liebig Fellowship"></a>
+    <span><img class="on-light" width="1198" height="248" loading="lazy" src="/images/BI.jpg" alt="Boehringer Ingelheim Stiftung"><img class="on-dark" width="1198" height="248" loading="lazy" src="/images/dark/BI.webp" alt="Boehringer Ingelheim Stiftung"></span>
+    <a class="wide-logo" href="https://www.solvation.de/"><img class="on-light" width="768" height="250" loading="lazy" src="/images/news5.webp" alt="RESOLV"><img class="on-dark" width="768" height="250" loading="lazy" src="/images/dark/RESOLV.webp" alt="RESOLV"></a>
+    <a href="https://www.daad.de/de/"><img class="on-light" width="744" height="237" loading="lazy" src="/images/news22.webp" alt="DAAD"><img class="on-dark" width="744" height="237" loading="lazy" src="/images/dark/DAAD.webp" alt="DAAD"></a>
+    <a href="https://www.humboldt-foundation.de/"><img class="on-light" width="300" height="148" loading="lazy" src="/images/Humboldt.webp" alt="Alexander von Humboldt Foundation"><img class="on-dark" width="300" height="148" loading="lazy" src="/images/dark/Humboldt.webp" alt="Alexander von Humboldt Foundation"></a>
   </div>
 </section>
 </main>

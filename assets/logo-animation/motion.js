@@ -79,6 +79,18 @@ show('#plus',16.07);show('#product-label',16.31,.32);show('#values',19.41);
 show('#word',23,finale.word);
 
 // Only animate a unit interval. Never read a previous run's SVG transform.
+// In dark mode the lettering of the logo turns light. The ring keeps its colours.
+const logo=q('#original'),logoLight=logo.getAttribute('href');
+let logoDark;
+function setTheme(){
+ const dark=document.documentElement.dataset.dark==='true';
+ if(dark)logoDark??='data:image/svg+xml;base64,'+btoa(atob(logoLight.split(',')[1])
+  .replaceAll('#44546A','#b9c5cf').replaceAll('#785864','#d3b3bf').replaceAll('"#785964" aria-label','"#d3b3bf" aria-label'));
+ const href=dark?logoDark:logoLight;
+ if(logo.getAttribute('href')!==href)logo.setAttribute('href',href);
+}
+setTheme();
+new MutationObserver(setTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-dark']});
 const assembly=q('#assembly'),zoom={amount:0};
 const scenes=[...stage.querySelectorAll('.scene')];
 let preview=-1,player=null,returnTimer,tap=null;

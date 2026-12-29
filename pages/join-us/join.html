@@ -379,11 +379,47 @@ main{border-bottom:1px solid var(--rule)}
 </style>
 
 
+<link rel="stylesheet" href="/assets/theme.css?v=1">
+<script>
+  /* Follows the light or dark setting of the device until the ring in the header is clicked. */
+  function eckhardtDark() {
+    let choice = null;
+    try { choice = localStorage.getItem('eckhardt-theme'); } catch {}
+    return choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  document.documentElement.dataset.dark = String(eckhardtDark());
+</script>
 </head>
 
   <body>
     <header>
-  <a class="brand" href="/"><img class="ring" src="/images/favicon.svg" alt="" width="43" height="43">Eckhardt Lab</a>
+  <div class="brand"><button type="button" class="ring-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark"><svg class="ring" aria-hidden="true" viewBox="0 0 64 64" width="43" height="43"><path class="right" fill="#639ca6" transform="rotate(0 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/><path class="right" fill="#795965" transform="rotate(90 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/><path fill="#d7c3ae" transform="rotate(180 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/><path fill="#a7c4b8" transform="rotate(270 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/></svg></button><a href="/">Eckhardt Lab</a></div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector('.ring-toggle');
+      const device = matchMedia('(prefers-color-scheme: dark)');
+      const show = dark => {
+        root.dataset.dark = String(dark);
+        button.setAttribute('aria-pressed', String(dark));
+      };
+      show(root.dataset.dark === 'true');
+      button.addEventListener('click', () => {
+        const dark = root.dataset.dark !== 'true';
+        show(dark);
+        /* Only a choice that differs from the device is remembered. */
+        try {
+          if (dark === device.matches) localStorage.removeItem('eckhardt-theme');
+          else localStorage.setItem('eckhardt-theme', dark ? 'dark' : 'light');
+        } catch {}
+      });
+      /* The device, other open tabs and pages from the back button. */
+      const sync = () => show(eckhardtDark());
+      device.addEventListener('change', sync);
+      addEventListener('storage', sync);
+      addEventListener('pageshow', event => event.persisted && sync());
+    })();
+  </script>
   <script>
     (() => {
       const ring = document.querySelector('.brand .ring');

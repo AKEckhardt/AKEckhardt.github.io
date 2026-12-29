@@ -1,0 +1,63 @@
+/* Dark mode, switched by the ring in the header (see header.html). Only colours are set here.
+   Without data-dark="true" on <html>, nothing but the ring button applies. */
+.ring-toggle{display:block;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ring-toggle:focus-visible{outline:3px solid #a7c4b8;outline-offset:3px}
+/* All four segments by day, like the sun. In dark mode the right half fades and leaves a half moon. */
+.ring .right{transition:opacity .38s ease-out}
+html[data-dark="true"] .ring .right{opacity:.24}
+html[data-dark="true"] .ring .right + .right{opacity:.42}
+@media(prefers-reduced-motion:reduce){.ring .right{transition:none}}
+.brand a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
+
+html[data-dark="true"]{
+  color-scheme:dark;
+  --ink:#e9eff3; --m:#c9a3b1; --rule:#2c3d4f;
+  --page:#0e1826; --tile:#152233; --raised:#1d2e42; --copy:#b9c5cf; --teal:#7fc1ca;
+  --primary:#7fc1ca; --secondary:#639ca6; --text:#e9eff3;
+  --background:#0e1826; --background-alt:#152233; --light-gray:#2c3d4f; --gray:#93a2af; --dark-gray:#b9c5cf; --overlay:#00000060;
+  background:#0e1826;
+}
+html[data-dark="true"] :is(body,header,footer,main > section.background){background:var(--page)}
+html[data-dark="true"] footer{color:var(--copy)}
+
+/* Tiles */
+html[data-dark="true"] :is(#tools-links,.news-tiles article,.news-item,.research-card,.classic-paper,.member-card,.profile-card,.alumni-group,.member-sidebar,.grid a){background:var(--tile)}
+html[data-dark="true"] :is(.news-tiles article,.classic-paper,.member-card,.expandable,.funders a,.grid a):hover{border-color:var(--teal);box-shadow:0 4px 16px #0006}
+
+/* Text */
+html[data-dark="true"] :is(.intro p,.group-leader span,.news-copy,.news-tiles p,.grid p,.research-card p,.classic-paper :is(.authors,.reference,.abstract p),.member-card,.list-filter p,.segment-note,.segment-hint,.visit-grid small,.alumni-group :is(span,p)){color:var(--copy)}
+
+/* Links and controls */
+html[data-dark="true"] .alumni-symbol{background:var(--raised)}
+html[data-dark="true"] :is(.member-card,.tool-notice,.lab-tools,main) :is(.member-links a,.tool-open):hover{background:var(--raised);border-color:var(--teal)}
+html[data-dark="true"] :is(.link,.card-toggle,.member-card i,.classic-paper .paper-links a,.news-tiles .card-more a,.group-leader a:hover,main a:hover,header a:hover,footer a:hover,#main-nav [aria-current=page]:hover,.tools-menu button[aria-expanded=true],#tools-links a:is(:hover,:focus-visible)){color:var(--teal)}
+html[data-dark="true"] #tools-links a:is(:hover,:focus-visible){background:var(--raised)}
+html[data-dark="true"] :is(.list-filter :is(select,input),.card-button){background-color:var(--tile);border-color:#4a5f73;color:var(--ink)}
+html[data-dark="true"] .card-button:hover{background:var(--raised);border-color:var(--teal)}
+@media(max-width:850px){
+  html[data-dark="true"] #tools-links{background:var(--tile)}
+  html[data-dark="true"] #main-nav [aria-current=page]{color:var(--teal)}
+}
+
+/* Funders: versions of the logos with light lettering, made for the dark tiles. */
+html[data-dark="true"] .funders > *{background:var(--tile)}
+html[data-dark="true"] .funders .on-light,html:not([data-dark="true"]) .funders .on-dark{display:none}
+html[data-dark="true"] main :is(.toc,.news-image,.research-card) img{border-radius:6px}
+
+/* The tools keep their light look on a white panel. */
+#tool{color-scheme:light}
+html[data-dark="true"] #tool:not([hidden]){box-sizing:content-box;width:calc(100% - 32px);padding:16px;border-radius:12px;background:white}
+html[data-dark="true"] #tool-notice{background:var(--tile)}
+html[data-dark="true"] #tool-notice button:is(:hover,:focus-visible){background:#2f8391}
+
+/* The logo animation */
+html[data-dark="true"] #stage svg :is(text,tspan){fill:var(--copy)}
+html[data-dark="true"] #stage .ink{stroke:#9fb3c4}
+html[data-dark="true"] #stage [fill="#385469"]{fill:#9fb3c4}
+html[data-dark="true"] #stage [stroke="#785964"]{stroke:#d3b3bf}
+html[data-dark="true"] #stage [fill="#785964"]{fill:#d3b3bf}
+html[data-dark="true"] #stage #stars path{fill:#d7c3ae}
+html[data-dark="true"] #stage circle[fill="url(#atomC)"]{stroke:#9fb3c480;stroke-width:1}
+html[data-dark="true"] .logo-slot:not(.ready) img{visibility:hidden}
+
+html[data-dark="true"] #cookie-notice{background:#1d2e42;border-top:1px solid #4a5f73}
