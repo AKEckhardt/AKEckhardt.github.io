@@ -44,9 +44,19 @@ html[data-dark="true"] .funders > *{background:var(--tile)}
 html[data-dark="true"] .funders .on-light,html:not([data-dark="true"]) .funders .on-dark{display:none}
 html[data-dark="true"] main :is(.toc,.news-image,.research-card) img{border-radius:6px}
 
-/* The tools keep their light look on a white panel. */
-#tool{color-scheme:light}
-html[data-dark="true"] #tool:not([hidden]){box-sizing:content-box;width:calc(100% - 32px);padding:16px;border-radius:12px;background:white}
+/* Pictures are toned down, not the logo and the icons. They light up under the mouse and
+   in an open tile. The change is soft only then: with a transition back, Firefox can leave a closed tile bright. */
+html[data-dark="true"] main :is(.toc,.news-image,.research-card,.visit-grid,.member-photo,.portrait-wrapper) img{filter:brightness(.86)}
+html[data-dark="true"] main .open :is(.toc,.news-image,.research-card,.visit-grid,.member-photo,.portrait-wrapper,article,div) img,html[data-dark="true"] main .research-card.open img{filter:none;transition:filter .25s ease-out}
+@media(hover:hover){html[data-dark="true"] main :is(.toc,.news-image,.research-card,.visit-grid,.member-photo,.portrait-wrapper) img:hover{filter:none;transition:filter .25s ease-out}}
+html[data-dark="true"] .funders img{filter:brightness(.86)}
+@media(hover:hover){html[data-dark="true"] .funders > :hover img{filter:none;transition:filter .25s ease-out}}
+@media(prefers-reduced-motion:reduce){html[data-dark="true"] main img{transition:none!important}}
+
+/* The tools have their own dark colours, see tool-theme.css. The 31P NMR tool runs on Hugging Face and
+   stays light on a white panel until it answers, see 31pnmr/frame.js. */
+#tool[data-url]:not(.dark-ready){color-scheme:light}
+html[data-dark="true"] #tool[data-url]:not([hidden],.dark-ready){box-sizing:content-box;width:calc(100% - 32px);padding:16px;border-radius:12px;background:white}
 html[data-dark="true"] #tool-notice{background:var(--tile)}
 html[data-dark="true"] #tool-notice button:is(:hover,:focus-visible){background:#2f8391}
 

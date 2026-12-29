@@ -203,4 +203,104 @@ th,td{border-color:var(--border)}
   [data-tool=viewer] .navigator{height:56px}
   [data-tool=viewer] .iconBtn{flex:0 0 auto}
 }
+/* Dark mode, see tool-dark.js. On screen only: exports, copies and printing stay black on white. */
+@media screen{
+html[data-dark="true"]{
+  color-scheme:dark;
+  --bg:#0e1826; --card:#152233; --text:#e9eff3; --muted:#b9c5cf; --border:#2c3d4f;
+  --accent:#7fc1ca; --link-blue:#7fc1ca; --soft:#1b2b3e; --field:#4a5f73; --input:#101c2b;
+  --warn:#f3cf8a; --err:#f5b5b5; --ok:#9fe0c0;
+  --lift:0 12px 34px #0009; --card-bg:#152233; --card-border:#2c3d4f;
+  --button:#2b7785; --chosen:#24485a;
+  background:#0e1826;
+}
+html[data-dark="true"] body{background:var(--bg);color:var(--text)}
+html[data-dark="true"][data-tool=chemeq],html[data-dark="true"][data-tool=chemeq] body{background:var(--card)}
+html[data-dark="true"] :is(.wrap>.card,.section[id^=sec-],.modal .box,.disclaimer-box){background:var(--card)}
+html[data-dark="true"][data-tool=ansatz] :is(.modal,.disclaimer-box,.hp-scroll,.safety-left){background:var(--card)}
+html[data-dark="true"] :is(p,p.help,.small,.hint,.smallnote,.muted,.cmp-note,label){color:var(--muted)}
+html[data-dark="true"] :is(th,.checkrow){color:var(--text)}
+
+/* Fields, buttons and labels */
+html[data-dark="true"] :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea,.rte,.filepick .file-name,.filepick .file-clear,.langsel){background-color:var(--input);border-color:var(--field)!important;color:var(--text)}
+html[data-dark="true"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237fc1ca' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")!important}
+html[data-dark="true"] ::placeholder,html[data-dark="true"] .rte:empty:before{color:#93a2af}
+html[data-dark="true"] :is(.wrap,.modal,.modalCard,.appbar,.layout,.floatPanel) .btn:not(.secondary,.danger){background:var(--button);border-color:var(--button);color:#fff}
+html[data-dark="true"] :is(.wrap,.modal,.modalCard,.appbar,.layout,.floatPanel) .btn:not(.secondary,.danger):hover:not(:disabled){background:#348c9c}
+html[data-dark="true"] :is(.wrap,.modal,.modalCard,.appbar,.layout,.floatPanel) .btn.secondary{background:var(--card);border-color:var(--field);color:var(--accent)}
+html[data-dark="true"] :is(.wrap,.modal,.modalCard,.appbar,.layout,.floatPanel) .btn.secondary:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}
+html[data-dark="true"] .modal .close{background:var(--card);color:var(--accent)}
+html[data-dark="true"] .labelLink .tag.orca{color:#d9b3c0}
+html[data-dark="true"] .pill.ok{background:#12352b;border-color:#24594a;color:var(--ok)}
+html[data-dark="true"] .pill.warn{background:#3a2c12;border-color:#66502a;color:var(--warn)}
+html[data-dark="true"] .pill.err{background:#3d1c20;border-color:#6d363c;color:var(--err)}
+html[data-dark="true"] .modal .backdrop,html[data-dark="true"] :is(.modal-overlay,.modalOverlay:not(.nonBlocking)){background:#050a11b3}
+
+/* Plots: black, white and grey change, the preset curve colours get lighter, chosen colours stay. */
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview){background:var(--card)}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview) svg{color:var(--text)}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview) svg :is([fill="#fff"],[fill="#ffffff"],[fill="white"],[fill^="rgba(255,255,255"]){fill:var(--card)}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview) svg :is([fill="#000"],[fill="#000000"],[fill="black"],[fill="#111827"],[fill="#0f172a"],[fill="#3c3c3c"]){fill:var(--text)}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview) svg :is([fill="#374151"],[fill="#6b7280"]){fill:var(--muted)}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview) svg :is([stroke="#000"],[stroke="#000000"],[stroke="black"],[stroke="#111827"],[stroke="#3c3c3c"]){stroke:#d3dee7}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator,.preview) svg [stroke^="rgba(255,255,255"]{stroke:var(--card)}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg :is([stroke^="rgba(17,24,39"],[stroke^="rgba(107,114,128"]){stroke:#ffffff26}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke^="rgba(70,70,70"]{stroke:#e9eff3}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke^="rgba(34,103,116"]{stroke:#7fc1cab3}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill^="rgba(34,103,116"]{fill:#7fc1ca33}
+
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke="#1f77b4"]{stroke:#4fa3e0}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill="#1f77b4"]{fill:#4fa3e0}
+html[data-dark="true"] .swatch[style*="rgb(31, 119, 180)"]{background:#4fa3e0!important}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke="#d62728"]{stroke:#f06a6b}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill="#d62728"]{fill:#f06a6b}
+html[data-dark="true"] .swatch[style*="rgb(214, 39, 40)"]{background:#f06a6b!important}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke="#2ca02c"]{stroke:#4cc44c}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill="#2ca02c"]{fill:#4cc44c}
+html[data-dark="true"] .swatch[style*="rgb(44, 160, 44)"]{background:#4cc44c!important}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke="#9467bd"]{stroke:#b794dc}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill="#9467bd"]{fill:#b794dc}
+html[data-dark="true"] .swatch[style*="rgb(148, 103, 189)"]{background:#b794dc!important}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke="#8c564b"]{stroke:#c08a7e}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill="#8c564b"]{fill:#c08a7e}
+html[data-dark="true"] .swatch[style*="rgb(140, 86, 75)"]{background:#c08a7e!important}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [stroke="#7f7f7f"]{stroke:#a9b2b9}
+html[data-dark="true"] :is(.svgplot,.plotWrap,.navigator) svg [fill="#7f7f7f"]{fill:#a9b2b9}
+html[data-dark="true"] .swatch[style*="rgb(127, 127, 127)"]{background:#a9b2b9!important}
+
+/* Ansatzrechner */
+html[data-dark="true"][data-tool=ansatz] :is(table,td){background:var(--card)}
+html[data-dark="true"][data-tool=ansatz] th{background:var(--soft)}
+html[data-dark="true"][data-tool=ansatz] tbody tr:hover td,html[data-dark="true"][data-tool=ansatz] #results tbody tr:hover td{background:var(--soft)}
+html[data-dark="true"]:is([data-tool=ansatz],[data-tool=chemeq]) button{background:var(--card);border-color:var(--field);color:var(--accent)}
+html[data-dark="true"]:is([data-tool=ansatz],[data-tool=chemeq]) button:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}
+html[data-dark="true"][data-tool=ansatz] :is(#btnSearch,#btnExportModalWord,#btnUpdatesSubmit,#btnSignupSubmit,#btnRoleOk,#btnSafetyCheckApply){background:var(--button);border-color:var(--button);color:#fff}
+html[data-dark="true"][data-tool=ansatz] :is(#btnSearch,#btnExportModalWord,#btnUpdatesSubmit,#btnSignupSubmit,#btnRoleOk,#btnSafetyCheckApply):hover:not(:disabled){background:#348c9c}
+html[data-dark="true"][data-tool=ansatz] [style*="color: rgb(0, 102, 204)"]{color:var(--accent)!important}
+html[data-dark="true"][data-tool=ansatz] .signup-error{color:var(--err)}
+html[data-dark="true"][data-tool=ansatz] .chemEqFrame{background:var(--card)}
+html[data-dark="true"][data-tool=ansatz] #exportPreviewFrame{color-scheme:light}
+html[data-dark="true"][data-tool=chemeq] :is(.modalCard,.modalBody){background:var(--card);color:var(--text);border-color:var(--border)}
+html[data-dark="true"][data-tool=chemeq] .rteBtn[data-active="1"]{background:var(--chosen);border-color:var(--accent)}
+
+/* IR Viewer */
+html[data-dark="true"][data-tool=viewer] :is(.layout>.card,.main,.sidebar,.toolDock,.bottom,.specItem,.ctxMenu,.modalCard,.modalHeader,.modalFooter,.iconBtn,.bandsTableWrap thead th,.calcList,.calcChip,.calcPickCard,.calcPickActions,.calcPad,.calcBtn:not(.eq,.op)){background:var(--card)}
+html[data-dark="true"][data-tool=viewer] :is(.overlay,.statusToast,.floatPanel,#btnBarExpandFloat){background:#152233f0}
+html[data-dark="true"][data-tool=viewer] .iconBtn{color:var(--muted)}
+html[data-dark="true"][data-tool=viewer] .iconBtn:hover{background:var(--soft);color:var(--accent)}
+html[data-dark="true"][data-tool=viewer] .iconBtn:is(.active,.integralOkBtn){background:var(--chosen);border-color:var(--accent);color:var(--accent)}
+html[data-dark="true"][data-tool=viewer] .iconBtn.bandOkBtn{color:var(--accent)}
+html[data-dark="true"][data-tool=viewer] :is(.metaLine,.metaLine strong){color:var(--muted)}
+html[data-dark="true"][data-tool=viewer] .pipe{color:var(--field)}
+html[data-dark="true"][data-tool=viewer] .miniInp.ro{background:var(--soft)}
+html[data-dark="true"][data-tool=viewer] :is(.btn.danger,.integralDelBtn){background:var(--card);border-color:#8a4b50;color:var(--err)}
+html[data-dark="true"][data-tool=viewer] header.appbar #btnLoadSpectra{background:var(--button);border-color:var(--button);color:#fff}
+html[data-dark="true"][data-tool=viewer] header.appbar #btnLoadSpectra:hover{background:#348c9c}
+html[data-dark="true"][data-tool=viewer] .swatch{border-color:#ffffff66}
+html[data-dark="true"][data-tool=viewer] .calcBtn.eq{background:var(--button);border-color:var(--button)}
+html[data-dark="true"][data-tool=viewer] :is(.calcListItem,.calcPickItem):hover,html[data-dark="true"][data-tool=viewer] :is(.calcOut,.calcPickHead){background:var(--soft)}
+html[data-dark="true"][data-tool=viewer] .calcBtn.toggle.active{background:#12352b;border-color:#3b8a70}
+html[data-dark="true"][data-tool=viewer] :is(.integralsTable,.bandsTable) :is(th,td),html[data-dark="true"][data-tool=viewer] .bandsTableWrap{border-color:var(--border);color:var(--text)}
+html[data-dark="true"][data-tool=viewer] .rulerBar{filter:invert(1)}
+}
 @media print{html body{padding:0!important}}
