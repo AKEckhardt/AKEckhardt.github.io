@@ -381,7 +381,16 @@
   color: #435361;
   font-size: 15px;
   line-height: 1.65;
-  text-align: left;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
+}
+@media (max-width: 600px) {
+  .classic-paper .abstract p {
+    line-height: 1.5;
+  }
 }
 .classic-paper .abstract b {
   color: var(--ink);
@@ -405,10 +414,19 @@
   margin-left: 0.1em;
 }
 .classic-paper .abstract {
-  /* Chemical names and formulas move to the next line as a whole and wrap only if longer than a line. */
+  /* Short chemical names and formulas move to the next line as a whole. Long ones may wrap,
+     otherwise they would leave wide gaps in the justified lines. */
 }
 .classic-paper .abstract .nb {
   display: inline-block;
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+.classic-paper .abstract .nb.long {
+  display: inline;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 .team-cards {
