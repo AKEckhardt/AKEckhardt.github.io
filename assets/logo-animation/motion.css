@@ -45,15 +45,53 @@
 @media (max-width:1000px) {
   .logo-slot .segment-note {width:100%}
 }
-@media (hover:hover) and (pointer:fine) and (max-width:850px) {
-  .intro .logo-slot {margin-bottom:48px}
+/* Touch screens: the same texts appear after a tap. */
+@media not all and (hover:hover) and (pointer:fine) {
+  #stage[data-explore]::after, .logo-slot .segment-note {
+    display:block;position:absolute;top:calc(100% + 4px);left:50%;
+    width:100%;margin:0;transform:translateX(-50%);
+    font:400 14px/1.5 Inter,Arial,sans-serif;text-align:center;text-wrap:balance;color:#435361;
+    pointer-events:none;opacity:0;transition:opacity .2s;
+  }
+  #stage[data-explore]::after {content:"Tap a segment to explore.\A Tap the center to start or stop the animation.";white-space:pre-line}
+  #stage[data-explore]:not([data-preview])::after, .logo-slot .segment-note.visible {opacity:1}
 }
-@media (hover:hover) and (pointer:fine) and (max-width:650px) {
-  .intro .logo-slot {margin-bottom:76px}
+/* Space for the text below the logo, with mouse and touch alike. */
+@media (max-width:850px) {
+  main .intro .logo-slot {margin-bottom:48px}
+}
+/* Phones: the text below the logo pushes the introduction down only while it is shown. */
+@media (max-width:650px) {
+  main .intro .logo-slot {--hint:70px;margin-bottom:16px;transition:margin-bottom .3s ease .15s}
+  main .intro .logo-slot:hover:has(#stage[data-explore]) {margin-bottom:var(--hint);transition-delay:0s}
+  main .intro .logo-slot:has(.segment-note.visible) {margin-bottom:101px;transition-delay:0s}
+  #stage[data-explore]::after {left:50%;right:auto;width:min(340px,90vw);transform:translateX(-50%)}
   .logo-slot .segment-note {width:min(340px,90vw)}
 }
-@media (hover:hover) and (pointer:fine) and (min-width:651px) and (max-width:850px) {
-  .intro .logo-slot {min-height:390px}
+@media not all and (hover:hover) and (pointer:fine) {
+  @media (max-width:650px) {main .intro .logo-slot:has(#stage[data-explore]):not(:has(.segment-note.visible)) {margin-bottom:var(--hint)}}
+}
+/* First make room, then show the text. */
+@media (max-width:650px) {
+  #stage[data-explore]:not([data-preview])::after, .logo-slot .segment-note.visible {transition-delay:.25s}
+  #stage[data-explore]::after {animation:hint-in .2s .4s backwards}
+  @keyframes hint-in {from {opacity:0}}
+}
+@media (max-width:359px) {main .intro .logo-slot {--hint:91px}}
+@media (max-width:650px) and (prefers-reduced-motion:reduce) {main .intro .logo-slot {transition:none}}
+@media (min-width:651px) and (max-width:850px) {
+  main .intro .logo-slot {min-height:390px}
+}
+/* Below 1000px the ring grows while a scene plays. Keep the text clear of it. */
+@media (max-width:1000px) {
+  #stage[data-explore]::after {top:calc(100% + 9px)}
+  .logo-slot .segment-note {top:calc(100% + 22px)}
+}
+@media (max-width:650px) {
+  .logo-slot .segment-note {top:calc(100% + 19px)}
+}
+@media (min-width:851px) and (max-width:1000px) {
+  main .intro .logo-slot {margin-bottom:40px}
 }
 
 /* Reserve the poster's space while the SVG loads. Keep the final SVG
