@@ -80,14 +80,18 @@ show('#word',23,finale.word);
 
 // Only animate a unit interval. Never read a previous run's SVG transform.
 // In dark mode the lettering of the logo turns light. The ring keeps its colours.
-const logo=q('#original'),logoLight=logo.getAttribute('href');
+let logo=q('#original');
+const logoLight=logo.getAttribute('href');
 let logoDark;
 function setTheme(){
  const dark=document.documentElement.dataset.dark==='true';
  if(dark)logoDark??='data:image/svg+xml;base64,'+btoa(atob(logoLight.split(',')[1])
-  .replaceAll('#44546A','#b9c5cf').replaceAll('#785864','#d3b3bf').replaceAll('"#785964" aria-label','"#d3b3bf" aria-label'));
+  .replaceAll('#44546A','#f4f7f9').replaceAll('#785864','#f6e8ed').replaceAll('"#785964" aria-label','"#f6e8ed" aria-label'));
  const href=dark?logoDark:logoLight;
- if(logo.getAttribute('href')!==href)logo.setAttribute('href',href);
+ if(logo.getAttribute('href')===href)return;
+ // A new element, so that every browser redraws the parts which refer to it.
+ const next=logo.cloneNode();
+ next.setAttribute('href',href);logo.replaceWith(next);logo=next;
 }
 setTheme();
 new MutationObserver(setTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-dark']});

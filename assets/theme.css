@@ -25,7 +25,7 @@ html[data-dark="true"] :is(#tools-links,.news-tiles article,.news-item,.research
 html[data-dark="true"] :is(.news-tiles article,.classic-paper,.member-card,.expandable,.funders a,.grid a):hover{border-color:var(--teal);box-shadow:0 4px 16px #0006}
 
 /* Text */
-html[data-dark="true"] :is(.intro p,.group-leader span,.news-copy,.news-tiles p,.grid p,.research-card p,.classic-paper :is(.authors,.reference,.abstract p),.member-card,.list-filter p,.segment-note,.segment-hint,.visit-grid small,.alumni-group :is(span,p)){color:var(--copy)}
+html[data-dark="true"] :is(.intro p,.group-leader span,.news-copy,.news-tiles p,.grid p,.research-card p,.classic-paper :is(.authors,.reference,.abstract p),.member-card,.list-filter p,.visit-grid small,.alumni-group :is(span,p)){color:var(--copy)}
 
 /* Links and controls */
 html[data-dark="true"] .alumni-symbol{background:var(--raised)}
@@ -51,11 +51,12 @@ html[data-dark="true"] #tool-notice{background:var(--tile)}
 html[data-dark="true"] #tool-notice button:is(:hover,:focus-visible){background:#2f8391}
 
 /* The logo animation */
-html[data-dark="true"] #stage svg :is(text,tspan){fill:var(--copy)}
-html[data-dark="true"] #stage .ink{stroke:#9fb3c4}
-html[data-dark="true"] #stage [fill="#385469"]{fill:#9fb3c4}
-html[data-dark="true"] #stage [stroke="#785964"]{stroke:#d3b3bf}
-html[data-dark="true"] #stage [fill="#785964"]{fill:#d3b3bf}
+html[data-dark="true"] #stage svg :is(text,tspan){fill:#f1f5f8}
+html[data-dark="true"] #stage .ink{stroke:#d3dee7}
+html[data-dark="true"] #stage [fill="#385469"]{fill:#d3dee7}
+html[data-dark="true"] #stage [stroke="#785964"]{stroke:#f0cfdb}
+html[data-dark="true"] #stage [fill="#785964"]{fill:#f0cfdb}
+html[data-dark="true"] .intro .logo-slot :is(.segment-note,.segment-hint){color:#dde6ec}
 html[data-dark="true"] #stage #stars path{fill:#d7c3ae}
 html[data-dark="true"] #stage circle[fill="url(#atomC)"]{stroke:#9fb3c480;stroke-width:1}
 html[data-dark="true"] .logo-slot:not(.ready) img{visibility:hidden}
