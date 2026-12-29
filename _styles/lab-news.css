@@ -518,7 +518,7 @@
   background: #f5f8f8;
 }
 .member-card {
-  /* Email button. Once opened, the left part writes an email and the right part copies the address. */
+  /* Email button. Once opened, the left part writes an email and the right part shows that the address was copied. */
 }
 @media (max-width: 1100px) {
   .member-card {
@@ -532,7 +532,7 @@
   }
 }
 .member-card {
-  /* No room for the word next to the copy icon in narrow columns. */
+  /* No room for the word next to the tick in narrow columns. */
 }
 @media (min-width: 601px) and (max-width: 1100px) {
   .member-card .member-email.open span {
@@ -583,6 +583,16 @@
 
 .alumni-card {
   justify-content: center;
+}
+
+#email-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 1000px) {
