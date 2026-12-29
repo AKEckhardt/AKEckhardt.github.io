@@ -46,13 +46,14 @@
 }
 
 /* Phones: the text pushes the introduction down only while it is shown.
-   First make room, then show the text. The gap below it is 30px. */
+   First make room, then show the text. The visible gap below it equals the one
+   between heading and ring, which is smaller while the ring is enlarged. */
 @media (max-width:650px) {
   .logo-slot .segment-note, .logo-slot .segment-hint {width:min(340px,90vw)}
   .logo-slot .segment-note {top:calc(100% + 19px)}
   main .intro .logo-slot {margin-bottom:16px;transition:margin-bottom .3s ease .15s}
-  main .intro .logo-slot:has(#stage[data-explore]):not(:has(.segment-note.visible)) {margin-bottom:calc(var(--hint-height,42px) + 39px)}
-  main .intro .logo-slot:has(.segment-note.visible) {margin-bottom:calc(var(--note-height,63px) + 49px);transition-delay:0s}
+  main .intro .logo-slot:has(#stage[data-explore]):not(:has(.segment-note.visible)) {margin-bottom:calc(var(--hint-height,42px) + 30px)}
+  main .intro .logo-slot:has(.segment-note.visible) {margin-bottom:calc(var(--note-height,63px) + 31px);transition-delay:0s}
   .logo-slot .segment-note.visible {transition-delay:.25s}
   #stage[data-explore]:not([data-preview]) ~ .segment-hint {transition-delay:.4s}
 }
