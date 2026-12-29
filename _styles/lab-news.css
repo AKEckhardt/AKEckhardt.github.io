@@ -150,6 +150,9 @@
 .lab-blog .news-item:focus {
   outline: none;
 }
+.lab-blog .news-item.open .news-image {
+  align-self: center;
+}
 .lab-blog .news-item .news-image img {
   display: block;
   width: 100%;
@@ -385,7 +388,6 @@
   -webkit-hyphens: auto;
   hyphens: auto;
   hyphenate-limit-chars: 6 3 3;
-  text-wrap: pretty;
 }
 @media (max-width: 600px) {
   .classic-paper .abstract p {
@@ -739,6 +741,16 @@
 }
 .lab-ake .profile-card > p + ul > li:first-child {
   margin-top: 0;
+}
+
+/* Running text on News, the home page, Research, Join us and Contact is justified like
+   the abstracts. Paragraphs with line breaks hold addresses and stay as they are. */
+main .news-copy > .clip-text, main .news-copy .card-more, main .news-tiles p, main #research .grid p, main .research-card p,
+main .card-stack .profile-card p:not(:has(br)), main p:has(+ .card-stack) {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
 }
 
 /*# sourceMappingURL=lab-news.css.map */

@@ -112,7 +112,7 @@ textObserver.observe(note);
 textObserver.observe(hint);
 function showNote(i){
  const text=tileTexts[(sequence[i]+1)%4];
- if(text)note.innerHTML=text.innerHTML;
+ if(text)note.innerHTML=text.innerHTML.replaceAll('\u00ad','');
  measureTexts();
  note.classList.toggle('visible',!!text);
 }
