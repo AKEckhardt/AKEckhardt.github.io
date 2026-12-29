@@ -12,7 +12,6 @@
 #stage .scene,#stage .arc,#word{opacity:0}
 #stage .ink{stroke:#385469;stroke-width:3;fill:none;stroke-linecap:round}
 #stage.dragging{cursor:ew-resize}
-.logo-slot .segment-note{display:none}
 @media(max-width:650px){.logo-slot .movie{width:min(100%,222px)}}
 
 #stage.at-rest:not(.over-center){cursor:default}
@@ -24,75 +23,40 @@
 #stage[data-scene-hidden] .scene{display:none!important}
 #stage[data-preview] .scene:not(.selected){opacity:0!important}
 
-@media (hover:hover) and (pointer:fine) {
-  #stage[data-explore]::after {
-    content:"Hover over segments to explore.\A Click the center to start or stop the animation.";
-    white-space:pre-line;text-align:center;
-    position:absolute;top:calc(100% + 4px);left:0;right:0;
-    font:400 14px/1.5 Inter,Arial,sans-serif;color:#435361;
-    pointer-events:none;opacity:0;transition:opacity .2s;
-  }
-  .logo-slot:hover #stage[data-explore]:not([data-preview])::after {opacity:1}
-  .logo-slot .segment-note {
-    display:block;position:absolute;top:calc(100% + 4px);left:50%;
-    width:min(400px,90vw);margin:0;transform:translateX(-50%);
-    font-size:14px;line-height:1.5;text-align:center;text-wrap:balance;color:#435361;
-    pointer-events:none;opacity:0;transition:opacity .2s;
-  }
-  .logo-slot .segment-note.visible {opacity:1}
+/* Below the logo: an instruction at rest, or the sentence of the segment that plays. */
+.logo-slot .segment-note, .logo-slot .segment-hint {
+  position:absolute;top:calc(100% + 4px);left:50%;
+  width:min(400px,90vw);max-width:none;margin:0;transform:translateX(-50%);
+  font:400 14px/1.5 Inter,Arial,sans-serif;text-align:center;text-wrap:balance;color:#435361;
+  pointer-events:none;opacity:0;transition:opacity .2s;
 }
+.logo-slot .segment-hint {top:calc(100% - var(--ring-gap,0px) + 18px);white-space:pre-line}
+.logo-slot .segment-note.visible, #stage[data-explore]:not([data-preview]) ~ .segment-hint {opacity:1}
 
-@media (max-width:1000px) {
-  .logo-slot .segment-note {width:100%}
-}
-/* Touch screens: the same texts appear after a tap. */
-@media not all and (hover:hover) and (pointer:fine) {
-  #stage[data-explore]::after, .logo-slot .segment-note {
-    display:block;position:absolute;top:calc(100% + 4px);left:50%;
-    width:100%;margin:0;transform:translateX(-50%);
-    font:400 14px/1.5 Inter,Arial,sans-serif;text-align:center;text-wrap:balance;color:#435361;
-    pointer-events:none;opacity:0;transition:opacity .2s;
-  }
-  #stage[data-explore]::after {content:"Tap a segment to explore.\A Tap the center to start or stop the animation.";white-space:pre-line}
-  #stage[data-explore]:not([data-preview])::after, .logo-slot .segment-note.visible {opacity:1}
-}
-/* Space for the text below the logo, with mouse and touch alike. */
-@media (max-width:850px) {
-  main .intro .logo-slot {margin-bottom:48px}
-}
-/* Phones: the text below the logo pushes the introduction down only while it is shown. */
-@media (max-width:650px) {
-  main .intro .logo-slot {--hint:70px;margin-bottom:16px;transition:margin-bottom .3s ease .15s}
-  main .intro .logo-slot:hover:has(#stage[data-explore]) {margin-bottom:var(--hint);transition-delay:0s}
-  main .intro .logo-slot:has(.segment-note.visible) {margin-bottom:101px;transition-delay:0s}
-  #stage[data-explore]::after {left:50%;right:auto;width:min(340px,90vw);transform:translateX(-50%)}
-  .logo-slot .segment-note {width:min(340px,90vw)}
-}
-@media not all and (hover:hover) and (pointer:fine) {
-  @media (max-width:650px) {main .intro .logo-slot:has(#stage[data-explore]):not(:has(.segment-note.visible)) {margin-bottom:var(--hint)}}
-}
-/* First make room, then show the text. */
-@media (max-width:650px) {
-  #stage[data-explore]:not([data-preview])::after, .logo-slot .segment-note.visible {transition-delay:.25s}
-  #stage[data-explore]::after {animation:hint-in .2s .4s backwards}
-  @keyframes hint-in {from {opacity:0}}
-}
-@media (max-width:359px) {main .intro .logo-slot {--hint:91px}}
-@media (max-width:650px) and (prefers-reduced-motion:reduce) {main .intro .logo-slot {transition:none}}
-@media (min-width:651px) and (max-width:850px) {
-  main .intro .logo-slot {min-height:390px}
-}
 /* Below 1000px the ring grows while a scene plays. Keep the text clear of it. */
 @media (max-width:1000px) {
-  #stage[data-explore]::after {top:calc(100% + 9px)}
-  .logo-slot .segment-note {top:calc(100% + 22px)}
-}
-@media (max-width:650px) {
-  .logo-slot .segment-note {top:calc(100% + 19px)}
+  .logo-slot .segment-note {top:calc(100% + 22px);width:100%}
+  .logo-slot .segment-hint {top:calc(100% - var(--ring-gap,0px) + 9px);width:100%}
 }
 @media (min-width:851px) and (max-width:1000px) {
   main .intro .logo-slot {margin-bottom:40px}
 }
+@media (min-width:651px) and (max-width:850px) {
+  main .intro .logo-slot {margin-bottom:48px;min-height:390px}
+}
+
+/* Phones: the text pushes the introduction down only while it is shown.
+   First make room, then show the text. The gap below it is 30px. */
+@media (max-width:650px) {
+  .logo-slot .segment-note, .logo-slot .segment-hint {width:min(340px,90vw)}
+  .logo-slot .segment-note {top:calc(100% + 19px)}
+  main .intro .logo-slot {margin-bottom:16px;transition:margin-bottom .3s ease .15s}
+  main .intro .logo-slot:has(#stage[data-explore]):not(:has(.segment-note.visible)) {margin-bottom:calc(var(--hint-height,42px) + 39px)}
+  main .intro .logo-slot:has(.segment-note.visible) {margin-bottom:calc(var(--note-height,63px) + 49px);transition-delay:0s}
+  .logo-slot .segment-note.visible {transition-delay:.25s}
+  #stage[data-explore]:not([data-preview]) ~ .segment-hint {transition-delay:.4s}
+}
+@media (max-width:650px) and (prefers-reduced-motion:reduce) {main .intro .logo-slot {transition:none}}
 
 /* Reserve the poster's space while the SVG loads. Keep the final SVG
    visible after playback; reveal the poster only if startup fails. */

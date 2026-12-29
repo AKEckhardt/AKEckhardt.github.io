@@ -90,10 +90,30 @@ const tileTexts=[...document.querySelectorAll('#research .grid a p')];
 const note=document.createElement('p');
 note.className='segment-note';
 note.setAttribute('aria-hidden','true');
-stage.after(note);
+// At rest, a short instruction takes the same place.
+const hint=document.createElement('p');
+hint.className='segment-hint';
+hint.setAttribute('aria-hidden','true');
+const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+function setHint(){
+ hint.textContent=mouse.matches?'Hover over segments to explore.\nClick the center to start or stop the animation.'
+                               :'Tap a segment to explore.\nTap the center to start or stop the animation.';
+}
+setHint();
+mouse.addEventListener?.('change',setHint);
+stage.after(note,hint);
+// On phones the introduction moves down by the real height of the text.
+function measureTexts(){
+ host.style.setProperty('--note-height',note.offsetHeight+'px');
+ host.style.setProperty('--hint-height',hint.offsetHeight+'px');
+}
+const textObserver=new ResizeObserver(measureTexts);
+textObserver.observe(note);
+textObserver.observe(hint);
 function showNote(i){
  const text=tileTexts[(sequence[i]+1)%4];
  if(text)note.innerHTML=text.innerHTML;
+ measureTexts();
  note.classList.toggle('visible',!!text);
 }
 function leavePreview(){
@@ -200,6 +220,8 @@ function measureRing(){
  const width=stage.offsetWidth;
  const size=Math.min(host.clientWidth,host.clientHeight);
  if(width>0&&size>0)ratio=size/width;
+ // At rest the ring can be smaller than the stage. The instruction follows its lower edge.
+ host.style.setProperty('--ring-gap',Math.max(0,width*(1-ratio)/2)+'px');
  layoutRing();
 }
 tl.to(zoom,{amount:1,duration:finale.shrink,ease:finale.ease},23.6);
