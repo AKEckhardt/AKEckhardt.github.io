@@ -1,0 +1,40 @@
+.lab-contact .visit-lab .visit-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: start;
+  gap: 32px;
+}
+.lab-contact .visit-lab .visit-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.lab-contact .visit-lab .visit-grid small {
+  display: block;
+  margin-top: 8px;
+  color: #435361;
+  font-size: 13px;
+}
+.lab-contact .visit-lab, .lab-contact .visit-lab h2, .lab-contact .visit-lab p, .lab-contact .visit-lab address {
+  text-align: left;
+}
+.lab-contact .visit-lab p, .lab-contact .visit-lab address {
+  font-style: normal;
+  line-height: 1.75;
+  margin: 0;
+}
+.lab-contact .visit-lab address + p {
+  margin-top: 18px;
+}
+.lab-contact .visit-lab .card-more > p, .lab-contact .visit-lab p + p {
+  margin-top: 20px;
+}
+@media (max-width: 760px) {
+  .lab-contact .visit-lab .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/*# sourceMappingURL=contact.css.map */

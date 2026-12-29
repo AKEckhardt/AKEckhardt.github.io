@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Eckhardt Lab</title>
+  <path fill="#639ca6" transform="rotate(0 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/>
+  <path fill="#795965" transform="rotate(90 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/>
+  <path fill="#d7c3ae" transform="rotate(180 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/>
+  <path fill="#a7c4b8" transform="rotate(270 32 32)" d="M33 1.0161 A31 31 0 0 1 62.9839 31 H50.9737 A19 19 0 0 0 33 13.0263 Z"/>
+</svg>

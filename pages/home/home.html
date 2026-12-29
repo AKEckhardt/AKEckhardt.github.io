@@ -1,0 +1,811 @@
+---
+layout: null
+permalink: "/"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<link rel="preload" href="/assets/lib/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eckhardt Lab - Experimental Molecular Chemistry</title>
+<meta name="description" content="The Eckhardt Lab studies reactive intermediates using chemical synthesis, cryogenic spectroscopy and quantum chemistry.">
+
+<link rel="canonical" href="{{ site.url }}/">
+<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:site_name" content="Eckhardt Lab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eckhardt Lab - Experimental Molecular Chemistry">
+<meta property="og:description" content="The Eckhardt Lab studies reactive intermediates using chemical synthesis, cryogenic spectroscopy and quantum chemistry.">
+<meta property="og:image" content="{{ site.url }}/images/eckhardt-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eckhardt Lab – Experimental molecular chemistry">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eckhardt Lab - Experimental Molecular Chemistry">
+<meta name="twitter:description" content="The Eckhardt Lab studies reactive intermediates using chemical synthesis, cryogenic spectroscopy and quantum chemistry.">
+<meta name="twitter:image" content="{{ site.url }}/images/eckhardt-social.png">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"ResearchOrganization","@id":"{{ site.url }}/#lab","name":"Eckhardt Lab","url":"{{ site.url }}/","logo":"{{ site.url }}/images/EckhardtLab.webp"},
+    {"@type":"WebSite","@id":"{{ site.url }}/#site","name":"Eckhardt Lab","url":"{{ site.url }}/","publisher":{"@id":"{{ site.url }}/#lab"}},
+    {"@type":"WebPage","url":"{{ site.url }}/","isPartOf":{"@id":"{{ site.url }}/#site"},"name":"Eckhardt Lab - Experimental Molecular Chemistry","description":"The Eckhardt Lab studies reactive intermediates using chemical synthesis, cryogenic spectroscopy and quantum chemistry."
+    ,"mainEntity":{"@id":"{{ site.url }}/#lab"}
+    }
+    
+  ]
+}
+</script>
+
+
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icon.png">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-greek-wght-normal.woff2') format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:optional;src:url('/assets/lib/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:optional;src:url('/assets/lib/inter/files/inter-latin-wght-normal.woff2') format('woff2')}
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;--ink:#071e39;--m:#795965;--rule:#dfe5e7}
+html body{margin:0 auto;width:min(1140px,90%);font:16px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:white}
+header a,footer a{color:inherit;text-decoration:none}
+header a:hover,footer a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
+header,header nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--rule)}
+.brand{font-size:27px;letter-spacing:-1px;font-weight:700;gap:12px}
+.ring{width:43px;height:43px;display:block}
+
+header nav{font-weight:600;font-size:18px;gap:clamp(14px,1.65vw,24px)}
+
+@media(max-width:1120px){header nav{width:100%;justify-content:flex-start}}
+.tools-menu{position:relative}
+.tools-menu button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit}
+.tools-menu button::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-bottom:3px}
+.tools-menu button[aria-expanded=true]{color:#226774}
+#tools-links{position:absolute;top:100%;left:0;z-index:100;background:white;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 22px #071e391a;padding:6px;width:max-content;max-width:90vw}
+#tools-links a{display:block;padding:9px 14px;text-align:left}
+#tools-links a:hover,#tools-links a:focus-visible{background:#edf5f5;color:#226774;text-decoration:none}
+#tool[hidden]{display:none}
+#tool:not([hidden]){display:block;width:100%;border:0}
+header,footer{background:white;text-align:left}
+footer{padding:32px 0;color:#435361;font-size:14px}
+main{border-bottom:1px solid var(--rule)}
+.nav-toggle{display:none}
+@media(max-width:850px){
+  header{gap:10px;padding:14px 0}
+  header .brand{font-size:clamp(22px,6vw,27px);gap:9px}
+  .nav-toggle:not([hidden]){display:grid;place-items:center;width:44px;height:44px;background:none;color:var(--ink);border:0;padding:0;cursor:pointer}
+  .nav-toggle[aria-expanded=false] path:last-child,.nav-toggle[aria-expanded=true] path:first-child,
+  .nav-toggle:not([hidden])[aria-expanded=false] + nav{display:none}
+  header #main-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;font-size:16px;border-top:1px solid var(--rule);padding-top:6px}
+  #main-nav > a,#main-nav .tools-menu button{display:flex;align-items:center;width:100%;min-height:44px}
+  #main-nav [aria-current=page]{color:#226774}
+  #main-nav .tools-menu button{justify-content:space-between;padding-right:10px}
+  #main-nav .tools-menu button[aria-expanded=true]::after{transform:rotate(225deg)}
+  #tools-links{position:static;width:100%;border:0;box-shadow:none;background:#f3f7f7;padding:4px}
+}
+</style>
+
+<style>
+.publication-list{container-type:inline-size}
+.publication-list article{display:grid;grid-template-columns:minmax(0,1fr) 165px;align-items:center;gap:6px 20px;border-bottom:1px solid var(--rule);padding:20px 0}
+.publication-list article:last-child{border:0}
+.publication-list .paper{display:grid;grid-template-columns:min(25cqi,280px) minmax(0,1fr);align-items:center;gap:24px;color:var(--ink);font-weight:500;line-height:1.55;text-decoration:none}
+.publication-list .paper:hover{color:#226774;text-decoration:underline}
+.publication-list .paper span:only-child{grid-column:1/-1}
+.publication-list .paper img{width:100%;height:150px;object-fit:contain;margin:0}
+.publication-list small{font-size:12px;font-weight:600;letter-spacing:1.3px;color:var(--m);text-align:right;text-transform:uppercase}
+@container(max-width:740px){
+  .publication-list article{grid-template-columns:1fr}
+  .publication-list small{text-align:left;letter-spacing:.6px}
+  .publication-list .paper{grid-template-columns:34% 1fr;gap:16px}
+}
+@container(max-width:540px){
+  .publication-list .paper{grid-template-columns:1fr;gap:12px}
+  .publication-list .paper img{height:165px;max-width:340px;justify-self:center}
+}
+</style>
+
+
+<link rel="stylesheet" href="/assets/lib/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="/_styles/classic-publications.css?v=cards18">
+<link rel="stylesheet" href="/_styles/lab-news.css?v=cards18">
+<link rel="stylesheet" href="/assets/logo-animation/motion.css?v=ring24">
+<script defer src="/assets/logo-animation/gsap.min.js"></script>
+<script defer src="/assets/logo-animation/motion.js?v=ring24"></script>
+
+<style>
+main{border:0}
+main a{color:inherit;text-decoration:none}
+main a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
+main nav,.row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+main nav,.link{font-weight:600;font-size:14px}
+.link{color:#226774}
+section{border-bottom:1px solid var(--rule);padding:44px 0}.intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;padding:72px 0;gap:4%}small{font-size:12px;font-weight:600;color:var(--m);letter-spacing:1.6px;text-transform:uppercase}h1,h2,h3{line-height:1.12;margin:0;font-weight:600;letter-spacing:-.04em}h1{font-size:clamp(38px,5.1vw,70px);margin:18px 0 24px}h2{font-size:30px}h3{font-size:21px;margin:16px 0 8px}p{color:#435361;margin:0;max-width:60ch}.intro p{font-size:18px;margin-bottom:24px}
+.group-leader{margin:0 0 20px;line-height:1.5}
+.group-leader a{color:var(--ink);font-size:17px;font-weight:700;text-decoration:none}
+.group-leader a:hover,.group-leader a:focus-visible{color:#226774;text-decoration:underline}
+.group-leader span{display:block;color:#435361;font-size:14px;text-wrap:balance}
+.intro img{width:100%;height:295px;object-fit:contain}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}.grid a{border:1px solid var(--rule);border-radius:12px;background:white;padding:20px;transition:border-color .18s ease,box-shadow .18s ease}.grid a:hover,.grid a:focus-visible{border-color:#226774;box-shadow:0 4px 16px #071e3914;text-decoration:none}.grid h3:after{content:"";display:block;width:44px;height:3px;margin:9px 0 12px;border-radius:2px;background:var(--c)}.grid p{font-size:14px}.research-icon{display:block;width:80px;height:80px}@media(max-width:650px){.research-icon{width:66px;height:66px}}.row{margin-bottom:20px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}main nav{gap:15px}.intro{padding:44px 0}}@media(max-width:650px){.intro{grid-template-columns:1fr;gap:12px}.intro img{height:175px;margin-top:20px}.grid{gap:12px}.grid a{padding:14px}.grid h3{font-size:16px}.intro p{font-size:16px}main nav{justify-content:flex-start;font-size:13px}h2{font-size:25px}section{padding:30px 0}}
+main{--section-gap:44px}
+.classic-paper .paper-links a{color:#226774}
+#publications .row{margin-bottom:30px}
+@media(max-width:650px){main{--section-gap:30px}}
+main .funding{padding:var(--section-gap) 0}
+main:has(> .funding:last-child){border-bottom:0}
+main :is(#news,#publications,#research){padding-block:var(--section-gap)}
+main :is(#news,#publications,#research) .row,
+main :is(#news,#publications,#research) h2{margin-top:0}
+/* Heading lines in the four colours of the logo ring. */
+main .row{align-items:baseline}
+main .row h2:after{content:"";display:block;width:44px;height:3px;margin-top:10px;border-radius:2px;background:var(--accent)}
+#news{--accent:#a7c4b8}
+#publications{--accent:#639ca6}
+#research{--accent:#d7c3ae}
+.funding{--accent:#795965}
+.intro{padding-block:52px var(--section-gap)}
+@media(max-width:850px){.intro{padding-top:32px}}
+.news-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.news-tiles article{position:relative;border:1px solid var(--rule);border-radius:12px;background:white;padding:20px;transition:border-color .18s ease,box-shadow .18s ease}
+/* Open tiles grow on their own, the others keep their size. */
+.news-tiles:has(.open){align-items:start}
+.news-tiles h3{margin:0;font-size:19px;font-weight:700;line-height:1.35;color:var(--ink);letter-spacing:-.01em}
+.news-tiles h3:after{content:"";display:block;width:44px;height:3px;margin:7px 0 14px;border-radius:2px;background:var(--accent,#a7c4b8)}
+.news-tiles p{max-width:none;font-size:15px;line-height:1.6;overflow-wrap:break-word}
+.news-tiles article{--lines:9}
+.news-tiles .clip-text{min-height:4.8em}
+.news-tiles .open .clip-text{display:none}
+.news-tiles .card-more a{color:#226774;text-decoration:underline;text-underline-offset:3px}
+.news-tiles .news-image img{display:block;width:100%;height:auto;max-height:220px;margin:4px 0 16px;object-fit:contain}
+@media(max-width:850px){.news-tiles{grid-template-columns:1fr;gap:12px}.news-tiles .clip-text{min-height:0}}
+@media(max-width:650px){
+  .intro{gap:0}
+  .intro > div:first-child{display:contents}
+  .intro p{order:2;margin:0 0 20px}
+  .intro .logo-slot{order:1;margin:0 0 16px}
+  .intro .logo-slot img{height:222px;margin:0}
+  .intro .group-leader{order:3;margin-bottom:16px}
+  .intro .link{order:4;justify-self:start}
+}
+.funders{display:flex;flex-wrap:wrap;align-items:stretch;gap:18px;margin-top:30px}
+.funders > *{display:grid;place-items:center;min-width:0;width:calc((100% - 54px)/4);padding:18px;border:1px solid var(--rule);border-radius:12px;background:white}
+.funders a{transition:border-color .18s ease,box-shadow .18s ease}
+.funders a:hover{border-color:#226774;box-shadow:0 4px 16px #071e3914}
+.funders img{width:100%;height:96px;object-fit:contain}
+/* Same space left and right as the DAAD logo, whose file has a white margin. */
+.funders .wide-logo img{width:95.4%}
+.funders a:focus-visible{outline:2px solid #226774;outline-offset:5px}
+@media(max-width:900px){
+  .funders img{height:84px}
+}
+@media(max-width:550px){
+  .funders{gap:12px}
+  .funders > *{width:calc((100% - 12px)/2);padding:14px}
+  .funders img{height:72px}
+  .intro img{height:210px;margin-top:0}
+}
+</style>
+<meta name="google-site-verification" content="TQkx8ERWO_h7fuyAZhqDQAYa2UESFi3yL44EOsEmGXc">
+</head>
+<body>
+  <header>
+  <a class="brand" href="/"><img class="ring" src="/images/favicon.svg" alt="" width="43" height="43">Eckhardt Lab</a>
+  <script>
+    (() => {
+      const ring = document.querySelector('.brand .ring');
+      if (!ring?.animate) return;
+      const key = 'eckhardt-ring-click';
+      let turn;
+      function spin() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        turn?.cancel();
+        turn = ring.animate([{transform:'rotate(0deg)'}, {transform:'rotate(360deg)'}],
+          {duration:380, easing:'ease-out'});
+      }
+      document.addEventListener('click', event => {
+        spin();
+        const link = event.target.closest('a[href]');
+        if (!link || link.origin !== location.origin || link.target || link.hasAttribute('download')
+            || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+            || (link.pathname === location.pathname && link.hash)) return;
+        try { sessionStorage.setItem(key, Date.now() + '|' + link.href); } catch {}
+      }, true);
+      addEventListener('pageshow', () => {
+        try {
+          const [time, url] = (sessionStorage.getItem(key) || '').split('|');
+          sessionStorage.removeItem(key);
+          if (url === location.href && Date.now() - Number(time) < 3000) spin();
+        } catch {}
+      });
+    })();
+  </script>
+  <button type="button" class="nav-toggle" hidden aria-controls="main-nav" aria-expanded="false" aria-label="Menu">
+    <svg aria-hidden="true" width="26" height="26" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 5h18M3 12h18M3 19h18"></path>
+      <path d="M5 5l14 14M19 5L5 19"></path>
+    </svg>
+  </button>
+  <nav id="main-nav" aria-label="Main">
+    
+    
+      
+      <a aria-current="page" href="/">Home</a>
+    
+      
+      <a href="/ake/">André</a>
+    
+      
+      <a href="/team/">Team</a>
+    
+      
+      <a href="/research/">Research</a>
+    
+      
+      <a href="/publications/">Publications</a>
+    
+      <div class="tools-menu">
+  <button type="button" aria-expanded="false" aria-controls="tools-links">Tools</button>
+  <div id="tools-links" hidden>
+    <a href="/ansatzrechner/">Ansatzrechner</a>
+    <a href="/converter/">Spectra-DX Converter</a>
+    <a href="/viewer/">IR Viewer</a>
+    <a href="/tunneling/">WKB Tunneling</a>
+    <a href="/31pnmr/">³¹P NMR</a>
+  </div>
+</div>
+<script>
+(() => {
+  const menu = document.querySelector('.tools-menu');
+  const button = menu.querySelector('button');
+  const links = document.getElementById('tools-links');
+  function show(open) {
+    links.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) {
+      links.style.left = '0px';
+      const box = links.getBoundingClientRect();
+      links.style.left = Math.min(0, innerWidth - box.right - 12) + 'px';
+    }
+  }
+  const desktop = matchMedia('(min-width:851px)');
+  menu.addEventListener('close', () => show(false));
+  menu.addEventListener('pointerenter', e => { if (desktop.matches && e.pointerType === 'mouse') show(true); });
+  menu.addEventListener('pointerleave', e => {
+    if (desktop.matches && e.pointerType === 'mouse' && !links.contains(document.activeElement)) show(false);
+  });
+  button.addEventListener('click', e => show((desktop.matches && e.pointerType === 'mouse') || links.hidden));
+  menu.addEventListener('focusout', e => { if (!menu.contains(e.relatedTarget)) show(false); });
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !links.hidden) { e.stopPropagation(); show(false); button.focus(); }
+    if (e.key === 'ArrowDown' && e.target === button) {
+      e.preventDefault();
+      show(true);
+      links.querySelector('a').focus();
+    }
+  });
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) show(false); });
+})();
+</script>
+
+      <a href="/blog/">News</a>
+    
+      
+      <a href="/join/">Join us</a>
+    
+      
+      <a href="/contact/">Contact</a>
+    
+  </nav>
+</header>
+<script>
+(() => {
+  const toggle = document.querySelector('.nav-toggle');
+  const header = toggle.closest('header');
+  toggle.hidden = false;
+  function close() {
+    toggle.setAttribute('aria-expanded', 'false');
+    header.querySelector('.tools-menu')?.dispatchEvent(new Event('close'));
+  }
+  toggle.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') close();
+    else toggle.setAttribute('aria-expanded', 'true');
+  });
+  header.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target) || e.target.closest('header a')) close();
+  });
+  document.addEventListener('focusin', e => {
+    if (!header.contains(e.target)) close();
+  });
+  matchMedia('(max-width:850px)').addEventListener('change', close);
+  window.addEventListener('pageshow', close);
+})();
+</script>
+
+  <main><section class="intro"><div><small>Welcome to the Eckhardt Lab</small><h1>Experimental<br>Molecular Chemistry</h1><p>We study how short-lived intermediates form and react. At the Eckhardt Lab, we combine chemical synthesis, cryogenic spectroscopy and quantum chemistry to capture these fleeting species.</p>
+<div class="group-leader">
+  <a href="/ake/">Dr. Andr&eacute; K. Eckhardt</a>
+  <span>ERC Starting Grant &amp; Emmy Noether Research Group Leader</span>
+</div>
+<a class="link" href="/team/">Meet the team →</a></div>
+<div class="logo-slot"><img width="1701" height="1701" src="/images/EckhardtLab.webp" alt="Eckhardt Lab"></div></section>
+<section id="news"><div class="row"><h2>Lab News</h2><a class="link" href="/blog/">All News →</a></div>
+<div class="news-tiles">
+<article data-year="2026">
+  <h3>December 2026</h3>
+  <p class="clip-text">André received a research award from the Dr. Otto Röhm-Gedächtnisstiftung …</p>
+  <div class="card-more">
+    <div class="news-image"><a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt"><img width="613" height="536" alt="André K. Eckhardt in front of laboratory equipment – read the RUB news article about the research award" loading="lazy" src="/images/news49.jpg"/></a></div>
+    <p>Rafael Neves from the <a href="https://sites.google.com/view/cmnunes/home">Nunes group</a> visited us for some EPR experiments. We wrapped up the year with our group’s Christmas celebration. André received one of the 2026 <a href="https://news.rub.de/leute/2026-12-16-chemie-auszeichnung-fuer-bochumer-chemiker-andre-k-eckhardt">Research Awards from the Dr. Otto Röhm-Gedächtnisstiftung</a>! Our new preprint is <a href="https://doi.org/10.26434/chemrxiv.15014751/v1">online</a>.</p>
+  </div>
+</article>
+<article data-year="2026">
+  <h3>November 2026</h3>
+  <p class="clip-text">André submitted his habilitation thesis and was invited to the GDCh colloquium in Bremen …</p>
+  <div class="card-more">
+    <div class="news-image"><a href="https://doi.org/10.1002/chem.71865"><img width="511" height="485" alt="Photolysis of 3-azidooxetane to 3-oxazoline and 3-iminooxetane, with IR spectrum – read the paper in Chem. Eur. J." loading="lazy" src="/images/news48.jpg"/></a></div>
+    <p>André has officially submitted his habilitation thesis, marking a major step forward in his academic career. He was also invited to give a talk at a GDCh Colloquium in Bremen, where he had the chance to reconnect with old friends and establish new collaborations. Meanwhile, Mika’s latest paper is finally published <a href="https://doi.org/10.1002/chem.71865">online</a>. Additionally, members of our team recently attended the RESOLV Autumn Workshops, engaging in stimulating scientific discussions and exchanging ideas with fellow researchers.</p>
+  </div>
+</article>
+<article data-year="2026">
+  <h3>October 2026</h3>
+  <p class="clip-text">Alina Miftakhova completed her bachelor’s thesis …</p>
+  <div class="card-more">
+    <div class="news-image"><a href="https://doi.org/10.1002/ceur.70380"><img width="418" height="394" alt="EPR signal of the diphenylphosphinyl radical, resolved in para-hydrogen but broad in argon – read the ChemistryEurope paper" loading="lazy" src="/images/news47.jpg"/></a></div>
+    <p>Two new papers are out! Our latest studies report the photochemical generation and characterization of <span style="white-space:nowrap">3-iminooxetane</span> and <span style="white-space:nowrap">3-oxazoline</span> (<a href="https://doi.org/10.1002/chem.71865"><i>Chem. Eur. J.</i></a>) and enhanced EPR resolution in the diphenylphosphinyl radical in solid para-hydrogen (<a href="https://doi.org/10.1002/ceur.70380"><i>ChemistryEurope</i></a>). Alina Miftakhova successfully completed her BSc thesis. Congratulations to everyone involved!</p>
+  </div>
+</article>
+</div>
+<!-- A click anywhere on a card shows or shortens its text. Without JavaScript everything stays visible. -->
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('.news-tiles article')];
+  const single = false;
+
+  function check(card) {
+    if (card.classList.contains('open')) return;
+    const text = card.querySelector('.clip-text');
+    const longer = !!card.querySelector('.card-more') || text.scrollHeight> text.clientHeight + 2;
+    card.classList.toggle('expandable', longer);
+    card.querySelector('.card-toggle').hidden = !longer;
+  }
+  function set(card, open) {
+    card.classList.toggle('open', open);
+    const button = card.querySelector('.card-toggle');
+    button.setAttribute('aria-expanded', String(open));
+    const more = card.querySelector('.card-more');
+    if (more) open ? more.removeAttribute('hidden') : more.setAttribute('hidden', 'until-found');
+    if (open && single) cards.forEach(other => other !== card && set(other, false));
+    document.dispatchEvent(new Event('cardtoggle'));
+  }
+  function toggle(card) {
+    const open = !card.classList.contains('open');
+    const before = card.getBoundingClientRect().top;
+    set(card, open);
+    // Keep the card in place while the others move. A closed card stays in view.
+    const top = open ? before : Math.max(before, 20);
+    scrollBy({top: card.getBoundingClientRect().top - top, behavior: 'instant'});
+  }
+
+  for (const card of cards) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'card-toggle';
+    button.setAttribute('aria-label', 'Full text: ' + card.querySelector('h2, h3').textContent);
+    card.querySelector('h2, h3').after(button);
+    card.classList.add('card-ready');
+    set(card, false);
+    check(card);
+    card.addEventListener('click', event => {
+      if (!card.classList.contains('expandable') || event.target.closest('a')) return;
+      if (!event.target.closest('.card-toggle') && getSelection().toString().trim()) return;
+      toggle(card);
+    });
+    // Keyboard users never land on a link in the hidden part of the text.
+    card.querySelector('.clip-text').addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible') && card.classList.contains('expandable')) set(card, true);
+    });
+    card.addEventListener('reveal', () => set(card, true));
+    card.addEventListener('beforematch', () => set(card, true));
+    new ResizeObserver(() => check(card)).observe(card.querySelector('.clip-text'));
+  }
+  document.addEventListener('listupdate', () => cards.forEach(check));
+})();
+</script>
+
+</section>
+<section id="publications"><div class="row"><h2>Selected Publications</h2><a class="link" href="/publications/">All Publications →</a></div>
+<div class="paper-cards">
+<div class="classic-list">
+  
+    
+    
+    <article class="classic-paper">
+      
+        <a class="toc" href="https://doi.org/10.26434/chemrxiv.15014751/v1" tabindex="-1" aria-hidden="true">
+          <img src="/images/pub69.webp" alt="" loading="lazy">
+        </a>
+      
+      <div class="paper-copy">
+        <h3><a href="https://doi.org/10.26434/chemrxiv.15014751/v1">Solvent-free, on-demand generation of diazomethane for spectroscopy by mild heating of a storable solid precursor</a></h3>
+        
+          <div class="authors">A. Portela-González, A. Safiyanboldaji, K. Wulff, S. Nieskens and A. K. Eckhardt</div>
+        
+        <div class="reference"><i>ChemRxiv</i>, <b>2026</b>.</div>
+        <div class="paper-links">
+          
+            <a href="https://doi.org/10.26434/chemrxiv.15014751/v1">
+              <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+              DOI
+            </a>
+          
+            <a href="https://doi.org/10.17877/RESOLV-2026-DVYCFI">
+              <i aria-hidden="true" class="fa-solid fa-database"></i>
+              Research Data
+            </a>
+          
+        </div>
+        
+        
+          <button type="button" class="card-toggle" aria-label="Abstract" hidden></button>
+          <div class="abstract">
+            <p><b><i>Abstract:</i></b> Diazomethane is a versatile C1 reagent in organic chemistry, but its toxicity and instability complicate its handling and preclude long-term storage. Here, we report the three-step synthesis of <span class="nb"><i>E</i>-2,3-diphenylaziridine</span> methanimine <span class="nb">(<i>E</i>-<b>8</b>),</span> a weighable solid precursor that is stable toward air and light under the tested storage conditions and releases diazomethane upon heating without added base or solvent. Matrix-isolation IR spectroscopy confirmed diazomethane generation between 45 and 80 °C under high-vacuum. Under these conditions, diazomethane accounted for approximately 90% of the quantified volatile products, with HCN, ethylene, and trace amounts of formaldehyde also detected. The generation rate increased with temperature and could therefore be adapted to the experimental requirements. <i>Ex situ</i> generation of diazomethane enabled esterification of <span class="nb">1-naphthoic</span> acid in 92% isolated yield in a proof-of-concept study. Thermal analysis showed broad exothermic decomposition of <span class="nb"><i>E</i>-<b>8</b></span> with mass loss consistent with diazomethane release, while DSC-based screening provides an initial assessment of its thermal and energetic hazards. Its isomer <span class="nb"><i>Z</i>-<b>8</b></span> showed greater thermal stability but generated substantially less pure diazomethane under matrix-isolation conditions.</p>
+          </div>
+        
+      </div>
+    </article>
+  
+    
+    
+    <article class="classic-paper">
+      
+        <a class="toc" href="https://doi.org/10.1002/anie.202518517" tabindex="-1" aria-hidden="true">
+          <img src="/images/pub58.webp" alt="" loading="lazy">
+        </a>
+      
+      <div class="paper-copy">
+        <h3><a href="https://doi.org/10.1002/anie.202518517">Enhanced Resolution in EPR Spectroscopy Using <i>para</i>-Hydrogen Matrices</a></h3>
+        
+          <div class="authors">A. Portela-González, W. Sander and A. K. Eckhardt</div>
+        
+        <div class="reference"><i>Angew. Chem. Int. Ed.</i>, <b>2026</b>, <i>65</i>, e18517; <i>Angew. Chem.</i>, <b>2026</b>, <i>138</i>, e18517.</div>
+        <div class="paper-links">
+          
+            <a href="https://doi.org/10.1002/anie.202518517">
+              <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+              DOI
+            </a>
+          
+            <a href="https://doi.org/10.1002/ange.202518517">
+              <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+              German edition
+            </a>
+          
+            <a href="https://doi.org/10.26434/chemrxiv-2025-j11rd">
+              <i aria-hidden="true" class="fa-solid fa-file-lines"></i>
+              Preprint
+            </a>
+          
+            <a href="https://doi.org/10.17877/RESOLV-2025-MCX9DTIH">
+              <i aria-hidden="true" class="fa-solid fa-database"></i>
+              Research Data
+            </a>
+          
+            <a href="https://onlinelibrary.wiley.com/doi/10.1002/anie.2025-m2412011500">
+              <i aria-hidden="true" class="fa-solid fa-book-open"></i>
+              Cover Feature
+            </a>
+          
+            <a href="https://onlinelibrary.wiley.com/doi/10.1002/ange.2025-m2412011500">
+              <i aria-hidden="true" class="fa-solid fa-book-open"></i>
+              Cover (German Version)
+            </a>
+          
+        </div>
+        
+        
+          <button type="button" class="card-toggle" aria-label="Abstract" hidden></button>
+          <div class="abstract">
+            <p><b><i>Abstract:</i></b> We developed a matrix isolation experiment utilizing a closed-cycle helium cryostat, which operates at 2.5 K and enables electron paramagnetic resonance (EPR) measurements in solid <span class="nb"><i>para</i>-hydrogen</span> <span class="nb">(<i>p</i>-H<sub>2</sub>)</span> matrices. The EPR spectra of the persistent <span class="nb">2,2,6,6-tetramethylpiperidinyloxyl</span> (TEMPO) radical and an in situ generated <span class="nb"><i>P</i>-centered</span> mono-radical were recorded at 2.5 K in <span class="nb"><i>p</i>-H<sub>2</sub>.</span> The spectrum of TEMPO in <span class="nb"><i>p</i>-H<sub>2</sub></span> shows a narrower linewidth compared to argon, and its matrix-isolated spectrum and simulation are reported. The <span class="nb"><i>P</i>-centered</span> mono-radical was generated in <span class="nb"><i>p</i>-H<sub>2</sub></span> via in situ photolysis of the corresponding phosphorus iodide, which affords roughly a three-fold increase in spectral resolution compared to argon, as well as higher sensitivity due to the non-existing cage effect in soft <span class="nb"><i>p</i>-H<sub>2</sub>.</span></p>
+          </div>
+        
+      </div>
+    </article>
+  
+    
+    
+    <article class="classic-paper">
+      
+        <a class="toc" href="https://doi.org/10.1021/jacs.5c14327" tabindex="-1" aria-hidden="true">
+          <img src="/images/pub57.webp" alt="" loading="lazy">
+        </a>
+      
+      <div class="paper-copy">
+        <h3><a href="https://doi.org/10.1021/jacs.5c14327">Photochemical Generation and Characterization of Alanine Imine: A Key Intermediate in Prebiotic Amino Acid Formation</a></h3>
+        
+          <div class="authors">V. D. Drabkin, C. Thiehoff, M. E. Sandoval-Salinas, V. Paczelt, R. Crespo-Otero and A. K. Eckhardt</div>
+        
+        <div class="reference"><i>J. Am. Chem. Soc.</i>, <b>2025</b>, <i>147</i>, 38785–38795.</div>
+        <div class="paper-links">
+          
+            <a href="https://doi.org/10.1021/jacs.5c14327">
+              <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+              DOI
+            </a>
+          
+            <a href="https://doi.org/10.26434/chemrxiv-2025-wk0fr">
+              <i aria-hidden="true" class="fa-solid fa-file-lines"></i>
+              Preprint
+            </a>
+          
+            <a href="https://doi.org/10.17877/RESOLV-2025-MCVZC6Y6">
+              <i aria-hidden="true" class="fa-solid fa-database"></i>
+              Research Data
+            </a>
+          
+        </div>
+        
+        
+          <button type="button" class="card-toggle" aria-label="Abstract" hidden></button>
+          <div class="abstract">
+            <p><b><i>Abstract:</i></b> Simple imino acids have received sparse consideration as reactive intermediates in the formation of amino acids under prebiotic or astrochemical conditions. Under cryogenic matrix isolation conditions, <span class="nb">2-azidopropionic</span> acid decomposes after ultraviolet (UV) irradiation to dinitrogen and <span class="nb">2-iminopropionic</span> acid, namely, alanine imine, which is the proposed key intermediate in biologically relevant alanine transaminase reactions. Three conformers of alanine imine were spectroscopically characterized by Fourier transform infrared <span class="nb">(FT-IR)</span> and ultraviolet-visible <span class="nb">(UV/vis)</span> spectroscopy in solid argon at 3.5 K. One high-energy conformer can be selectively prepared by the near-IR induced excitation of an OH-overtone vibration. In the dark, this conformer undergoes <span class="nb">H-tunneling</span> CO-bond rotamerization. In aqueous solution, <span class="nb">2-azidopropionic</span> acid decomposes to glyoxylic and pyruvic acid after hydrolysis of the formed imine intermediates as identified by <sup>1</sup>H NMR spectroscopy. Under more acidic conditions and prolonged irradiation, the intermediary formed imino acids are reduced to their glycine and alanine amino acid equivalents, respectively.</p>
+          </div>
+        
+      </div>
+    </article>
+  
+</div>
+
+</div>
+<!-- A click anywhere on a publication shows or hides its abstract. Without JavaScript the abstracts stay visible. -->
+<script>
+for (const paper of document.querySelectorAll('.year-group .classic-paper, .paper-cards .classic-paper')) {
+  const abstract = paper.querySelector('.abstract');
+  if (!abstract) continue;
+  const button = paper.querySelector('.card-toggle');
+  const set = open => {
+    paper.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    open ? abstract.removeAttribute('hidden') : abstract.setAttribute('hidden', 'until-found');
+  };
+  paper.classList.add('has-abstract');
+  button.setAttribute('aria-label', 'Abstract: ' + paper.querySelector('h3 a').textContent);
+  button.hidden = false;
+  set(false);
+  paper.addEventListener('click', event => {
+    if (event.target.closest('a')) return;
+    if (!event.target.closest('.card-toggle') && getSelection().toString().trim()) return;
+    set(!paper.classList.contains('open'));
+  });
+  abstract.addEventListener('beforematch', () => set(true));
+}
+</script>
+
+</section>
+<section id="research"><div class="row"><h2>Research</h2><a class="link" href="/research/">All projects →</a></div><div class="grid">
+<a href="/research/#POC" style="--c:#D0DBD8"><img class="research-icon" src="/images/computations.svg" alt="" width="80" height="80"><h3>Computations</h3><p>We calculate spectra and reaction pathways <i>in silico</i> to identify and characterize elusive intermediates.</p></a>
+<a href="/research/#31P" style="--c:#93B7BE"><img class="research-icon" src="/images/synthesis.svg" alt="" width="80" height="80"><h3>Synthesis</h3><p>We synthesize reactive and air-sensitive compounds, from diazomethane precursors to elusive phosphorus species.</p></a>
+<a href="/research/#Matrix" style="--c:#785964"><img class="research-icon" src="/images/spectroscopy.svg" alt="" width="80" height="80"><h3>Spectroscopy</h3><p>We trap reactive intermediates in cryogenic matrices and probe them with IR, EPR and UV/Vis spectroscopy.</p></a>
+<a href="/research/#Astro" style="--c:#D6C7BC"><img class="research-icon" src="/images/astrochemistry.svg" alt="" width="80" height="80"><h3>Astrochemistry</h3><p>With light and heat we generate short-lived intermediates that could play a crucial role in astrochemistry.</p></a>
+</div></section>
+
+<section class="funding" aria-labelledby="funding-title">
+  <div class="row"><h2 id="funding-title">Funding</h2></div>
+  <div class="funders">
+    <a class="wide-logo" href="https://erc.europa.eu/homepage"><img width="1000" height="429" loading="lazy" src="/images/ERC-EU.webp" alt="Funded by the European Union – European Research Council"></a>
+    <a href="https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"><img width="480" height="281" loading="lazy" src="/images/news19.jpg" alt="DFG – Emmy Noether Programme"></a>
+    <a href="https://www.vci.de/fonds/stipendien/liebig-stipendium/seiten.jsp"><img width="920" height="588" loading="lazy" src="/images/FCI.webp" alt="Fonds der Chemischen Industrie – Liebig Fellowship"></a>
+    <span><img width="1198" height="248" loading="lazy" src="/images/BI.jpg" alt="Boehringer Ingelheim Stiftung"></span>
+    <a class="wide-logo" href="https://www.solvation.de/"><img width="768" height="250" loading="lazy" src="/images/news5.webp" alt="RESOLV"></a>
+    <a href="https://www.daad.de/de/"><img width="744" height="237" loading="lazy" src="/images/news22.webp" alt="DAAD"></a>
+    <a href="https://www.humboldt-foundation.de/"><img width="300" height="148" loading="lazy" src="/images/Humboldt.webp" alt="Alexander von Humboldt Foundation"></a>
+  </div>
+</section>
+</main>
+
+  <footer><a href="/">Eckhardt Lab · Organic Chemistry II · Ruhr University Bochum</a>
+  <a href="/imprint/">Imprint &amp; privacy ↗</a>
+  <button type="button" id="cookie-settings" aria-controls="cookie-notice" aria-expanded="false">Cookie settings</button>
+  <a href="/contact/">Contact</a>
+</footer>
+<aside id="cookie-notice" hidden aria-label="Cookie settings">
+  <div>
+    <p>Allow Google Analytics cookies and Umami for visit statistics and embedded tools from GitHub Pages and Hugging Face? <a href="/imprint/#analytics">Privacy details</a></p>
+    <div id="cookie-options" hidden>
+      <label><input type="checkbox" id="allow-analytics"> Google Analytics and Umami</label>
+      <label><input type="checkbox" id="allow-tools"> Embedded tools</label>
+      <p>Providers may process your IP address and browser data in the US. Tools load only on their own pages. Change your choice anytime in Cookie settings.</p>
+    </div>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" id="customize" aria-controls="cookie-options" aria-expanded="false">Settings</button>
+    <button type="button" data-choice="custom" hidden>Save choices</button>
+    <button type="button" data-choice="denied">Decline all</button>
+    <button type="button" data-choice="granted">Accept all</button>
+  </div>
+</aside>
+<style>
+#cookie-options:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+#cookie-options label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+#cookie-options input{appearance:auto;width:17px;height:17px;margin:0}
+#cookie-notice [hidden]{display:none}
+#cookie-settings{appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#cookie-notice:not([hidden]){display:flex}
+#cookie-notice{position:fixed;z-index:1000;inset:auto 0 0;background:#071e39;color:white;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5%,calc((100% - 1140px)/2));text-align:left;font:14px/1.4 Inter,Arial,sans-serif;max-height:70vh;overflow:auto}
+#cookie-notice strong{font-size:16px}
+#cookie-notice p{margin:0 0;max-width:85ch;font:inherit;color:inherit;text-align:left}
+#cookie-notice a{color:white;text-decoration:underline}
+.cookie-actions{display:flex;gap:8px}
+.cookie-actions button{background:white;color:#071e39;border:0;border-radius:5px;padding:10px 12px;white-space:nowrap;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.cookie-actions button:hover{background:#dceceb}
+#cookie-notice :focus-visible{outline:3px solid #a7c4b8;outline-offset:3px}
+@media(max-width:750px){#cookie-notice{flex-direction:column;align-items:stretch;gap:8px;font-size:13px}.cookie-actions button{flex:1;min-width:0;padding:10px 2px;font-size:12px}}
+</style>
+<script>
+(() => {
+  const id = 'G-JL35JRTRW3';
+  const key = 'eckhardt-consent-v2-umami';
+  const lifetime = 31 * 86400;
+  const live = location.protocol === 'https:' && location.hostname === 'www.eckhardt-lab.com';
+  const banner = document.getElementById('cookie-notice');
+  const settings = document.getElementById('cookie-settings');
+  const disable = 'ga-disable-' + id;
+  let loaded = false;
+  let timer;
+  const toolSettings = document.getElementById('tool-settings');
+  let opener = null;
+
+  const options = document.getElementById('cookie-options');
+  const customize = document.getElementById('customize');
+  const saveButton = banner.querySelector('[data-choice="custom"]');
+  const analyticsBox = document.getElementById('allow-analytics');
+  const toolsBox = document.getElementById('allow-tools');
+  function expand(show) {
+    options.hidden = saveButton.hidden = !show;
+    customize.hidden = show;
+    customize.setAttribute('aria-expanded',String(show));
+  }
+  customize.addEventListener('click', () => { expand(true); analyticsBox.focus(); });
+
+  function readChoice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (saved && saved.until > Date.now() && ['granted','denied','analytics','tools'].includes(saved.value)) return saved;
+      if (saved) localStorage.removeItem(key);
+    } catch {
+      // If local storage is unavailable, use a host-only cookie for all paths.
+      const entry = document.cookie.split('; ').find(item => item.startsWith(key+'='));
+      if (entry) {
+        const [value,expires] = entry.slice(key.length+1).split(':');
+        const until = Number(expires);
+        if (['granted','denied','analytics','tools'].includes(value) && until > Date.now()) return {value,until};
+      }
+    }
+    return null;
+  }
+
+  // Basic Consent Mode v2: queue defaults locally and fetch GA4 only after opt-in.
+  function gtag() { window.dataLayer.push(arguments); }
+  function consent(value) {
+    return { analytics_storage:value, ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
+  }
+  if (live) {
+    window.dataLayer = window.dataLayer || [];
+    window[disable] = true;
+    gtag('consent','default',consent('denied'));
+  }
+  function enable() {
+    if (!live || loaded) return;
+    loaded = true;
+    window[disable] = false;
+    gtag('consent','update',consent('granted'));
+    gtag('js',new Date());
+    gtag('config',id,{
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_domain:'none',cookie_path:'/',cookie_expires:lifetime,cookie_update:false
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+    
+    const tracker = document.createElement('script');
+    tracker.src = "https://cloud.umami.is/script.js";
+    tracker.dataset.websiteId = "ddde90a1-88ec-4f89-adfa-0784978b42c9";
+    tracker.dataset.domains = location.hostname;
+    tracker.defer = true;
+    document.head.appendChild(tracker);
+    
+  }
+
+  function apply(choice) {
+    clearTimeout(timer);
+    banner.hidden = !!choice;
+    settings.setAttribute('aria-expanded',String(!banner.hidden));
+    if (choice) {
+      // Browser timers are limited to about 24 days.
+      timer = setTimeout(() => apply(readChoice()), Math.min(2147483647, Math.max(0,choice.until-Date.now())));
+    }
+    const tool = document.getElementById('tool');
+    expand(false);
+    analyticsBox.checked = ['granted','analytics'].includes(choice?.value);
+    toolsBox.checked = ['granted','tools'].includes(choice?.value);
+    const granted = toolsBox.checked;
+    if (tool) {
+      document.getElementById('tool-notice').hidden = granted;
+      tool.hidden = !granted;
+      if (granted && !tool.hasAttribute('src')) tool.src = tool.dataset.url || document.querySelector('.tool-open').href;
+      if (!granted) tool.removeAttribute('src');
+    }
+    if (analyticsBox.checked) return enable();
+    if (live && (choice || loaded)) gtag('consent','update',consent('denied'));
+    window[disable] = true;
+    if (live && (loaded || document.cookie.split('; ').some(c => c.startsWith('_ga=') || c.startsWith('_ga_JL35JRTRW3=')))) {
+      for (const name of ['_ga','_ga_' + id.slice(2)]) {
+        document.cookie = name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+      }
+    }
+    if (loaded) location.reload();
+  }
+
+  function openSettings(event) {
+    opener = event.currentTarget;
+    banner.hidden = false;
+    settings.setAttribute('aria-expanded','true');
+    expand(true);
+    (opener === toolSettings ? toolsBox : analyticsBox).focus({preventScroll:true});
+  }
+  settings.addEventListener('click', openSettings);
+  toolSettings?.addEventListener('click', openSettings);
+  for (const button of banner.querySelectorAll('[data-choice]')) {
+    button.addEventListener('click', () => {
+      let value = button.dataset.choice;
+      if (value === 'custom') {
+        value = analyticsBox.checked ? (toolsBox.checked ? 'granted' : 'analytics')
+                                     : (toolsBox.checked ? 'tools' : 'denied');
+      }
+      const choice = {value,until:Date.now()+lifetime*1000};
+      try {
+        localStorage.setItem(key,JSON.stringify(choice));
+      } catch {
+        const secure = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = key+'='+choice.value+':'+choice.until+'; Path=/; Max-Age='+lifetime+'; SameSite=Lax'+secure;
+      }
+      apply(choice);
+      if (opener) {
+        const target = opener === toolSettings && toolsBox.checked ? document.getElementById('tool') : opener;
+        target.focus({preventScroll:true});
+        opener = null;
+      }
+    });
+  }
+  window.addEventListener('storage', e => { if (!e.key || e.key===key) apply(readChoice()); });
+  window.addEventListener('pageshow', e => { if (e.persisted) apply(readChoice()); });
+  apply(readChoice());
+})();
+</script>
+
+</body>
+</html>
