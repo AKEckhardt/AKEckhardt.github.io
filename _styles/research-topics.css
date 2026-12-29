@@ -75,24 +75,28 @@ main .research-card > img {
   font-size: 14px;
 }
 
-/* An open card keeps its side, all others line up in the other column. */
+/* First row: an open card keeps its side, all others line up in the other column.
+   Second row: the card only grows downwards, nothing else moves. */
 @media (min-width: 821px) {
-  .research-cards:has(> .open) {
+  .research-cards:has(> .open:nth-child(-n+2)) {
     grid-template-rows: auto auto 1fr;
     align-items: start;
   }
-  .research-cards:has(> .open) > .open {
+  .research-cards:has(> .open:nth-child(-n+2)) > .open {
     grid-row: 1 / span 3;
     grid-column: 1;
   }
-  .research-cards:has(> .open) > .open:nth-child(even) {
+  .research-cards:has(> .open:nth-child(-n+2)) > .open:nth-child(2) {
     grid-column: 2;
   }
-  .research-cards:has(> .open) > :not(.open) {
+  .research-cards:has(> .open:nth-child(-n+2)) > :not(.open) {
     grid-column: 2;
   }
-  .research-cards:has(> .open:nth-child(even)) > :not(.open) {
+  .research-cards:has(> .open:nth-child(2)) > :not(.open) {
     grid-column: 1;
+  }
+  .research-cards:has(> .open:nth-child(n+3)) > :nth-child(n+3) {
+    align-self: start;
   }
 }
 

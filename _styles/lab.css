@@ -271,12 +271,7 @@ main table {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   text-align: left;
-}
-.alumni-directory .alumni-column {
-  display: grid;
-  align-content: start;
-  gap: 18px;
-  min-width: 0;
+  align-items: start;
 }
 .alumni-directory .alumni-group {
   --accent:#a7c4b8;
@@ -295,11 +290,40 @@ main table {
 .alumni-directory .alumni-group:nth-child(4n) {
   --accent:#795965;
 }
-.alumni-directory .alumni-column:nth-child(2) .alumni-group {
-  --accent:#639ca6;
+.alumni-directory {
+  /* Folded cards show one entry, so all of them have the same height. */
 }
-.alumni-directory .alumni-column:nth-child(3) .alumni-group {
-  --accent:#d7c3ae;
+.alumni-directory .alumni-group .clip-text {
+  display: block;
+  overflow: visible;
+}
+.alumni-directory p.clip-text {
+  margin: 0;
+  padding: 11px 0 0;
+  line-height: 23.2px;
+}
+.alumni-directory p.clip-text {
+  box-sizing: border-box;
+  min-height: 57.4px;
+}
+.alumni-directory .card-more:not([hidden]) {
+  margin-top: 11px;
+}
+.alumni-directory {
+  /* No further entries: the card still unfolds, with a line and empty space. */
+}
+.alumni-directory .card-more:empty:not([hidden]) {
+  height: 33px;
+  border-top: 1px solid var(--rule);
+}
+.alumni-directory .alumni-group .card-toggle {
+  top: 15px;
+}
+.alumni-directory .alumni-group > h2 {
+  padding-right: 22px !important;
+}
+.alumni-directory .card-more li:first-child {
+  border-top: 1px solid var(--rule);
 }
 .alumni-directory .alumni-group > :last-child, .alumni-directory li:last-child {
   margin-bottom: 0;
@@ -345,29 +369,15 @@ main table {
 }
 .alumni-directory p {
   text-align: left;
-  margin: 6px 0;
 }
 @media (max-width: 900px) {
   .alumni-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .alumni-directory .alumni-column:nth-child(2) {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-  .alumni-directory {
-    align-content: start;
-    grid-template-rows: auto 1fr;
-  }
 }
 @media (max-width: 600px) {
   .alumni-directory {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-  }
-  .alumni-directory .alumni-column:nth-child(2) {
-    grid-column: auto;
-    grid-row: auto;
   }
 }
 
