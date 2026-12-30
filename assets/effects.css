@@ -55,6 +55,13 @@ html[data-dark="true"] .profile-heading > :is(.back-to-team,.tool-open){color:#d
 html[data-dark="true"] footer a:hover{color:#d2eff2}
 html[data-dark="true"] header{--join:#7fc1ca;--join-text:#0e1826;--join-over:#a3d8df}
 html[data-dark] .tools-menu button{color:inherit}
+/* Phones: the blue area starts in exactly the colour of the bar with the clock, so there is no edge between them */
+@media(max-width:850px){
+  html{--bar:#dce7f2}
+  html[data-dark="true"]{--bar:#1d2e43}
+  .intro-glow::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(var(--bar) 12px,transparent)}
+  main section.background > :is(h1,.profile-heading)::before,main .legal > h1::before{background:linear-gradient(var(--bar) 12px,transparent 130px),var(--band)}
+}
 /* iPhone: Safari colours the area behind the clock like the background of the page itself. So that background
    has the colour of the top, and a layer above it keeps the page white or dark as before. */
 @supports (-webkit-touch-callout:none){
