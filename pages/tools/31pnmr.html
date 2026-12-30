@@ -374,8 +374,9 @@ main{border-bottom:1px solid var(--rule)}
 </style>
 
 
+<meta name="theme-color" content="#dce7f2">
 <link rel="stylesheet" href="/assets/theme.css?v=4">
-<link rel="stylesheet" href="/assets/effects.css?v=1">
+<link rel="stylesheet" href="/assets/effects.css?v=2">
 <script defer src="/assets/effects.js?v=1"></script>
 <script>
   /* Follows the light or dark setting of the device until the ring in the header is clicked. */
@@ -384,7 +385,12 @@ main{border-bottom:1px solid var(--rule)}
     try { choice = localStorage.getItem('eckhardt-theme'); } catch {}
     return choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   }
+  /* The bar with the clock on phones has the colour of the top of the page. */
+  function eckhardtBar(dark) {
+    document.querySelector('meta[name=theme-color]').content = dark ? '#1d2e43' : '#dce7f2';
+  }
   document.documentElement.dataset.dark = String(eckhardtDark());
+  eckhardtBar(eckhardtDark());
 </script>
 </head>
 
@@ -398,6 +404,7 @@ main{border-bottom:1px solid var(--rule)}
       const device = matchMedia('(prefers-color-scheme: dark)');
       const show = dark => {
         root.dataset.dark = String(dark);
+        eckhardtBar(dark);
         button.setAttribute('aria-pressed', String(dark));
       };
       show(root.dataset.dark === 'true');

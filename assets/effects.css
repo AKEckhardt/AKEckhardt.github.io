@@ -34,7 +34,7 @@ main .intro{position:relative;isolation:isolate;border-bottom:0;padding-block:40
 .intro-glow i:nth-child(3){--speed:-.1;width:560px;height:560px;left:34%;bottom:-360px;background:radial-gradient(closest-side,var(--glow-c),transparent)}
 main .intro small{color:#5c3f4b}
 main .intro .logo-slot img{mix-blend-mode:multiply}
-@media(max-width:850px){.intro-glow{top:-88px;border-radius:0 0 30px 30px}main .intro{padding-block:36px 40px}}
+@media(max-width:850px){.intro-glow{top:-88px;border-radius:0 0 30px 30px}main .intro{padding-block:14px 40px}}
 
 /* Dark */
 html[data-dark="true"] header{--glass:#22364bb8;--glass-edge:#ffffff14;--glass-line:#00000059;--glass-shadow:#000000d9;background:var(--glass)}
@@ -55,3 +55,9 @@ html[data-dark="true"] .profile-heading > :is(.back-to-team,.tool-open){color:#d
 html[data-dark="true"] footer a:hover{color:#d2eff2}
 html[data-dark="true"] header{--join:#7fc1ca;--join-text:#0e1826;--join-over:#a3d8df}
 html[data-dark] .tools-menu button{color:inherit}
+/* iPhone: Safari takes the colour behind the clock from a fixed strip at the very top. */
+@supports (-webkit-touch-callout:none){
+  body::before{content:"";position:fixed;z-index:499;top:0;left:0;width:100%;height:6px;background-color:#dce7f2;pointer-events:none}
+  html[data-dark="true"] body::before{background-color:#1d2e43}
+  @media print{body::before{display:none}}
+}
