@@ -28,14 +28,14 @@ permalink: "/"
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eckhardt Lab - Experimental Molecular Chemistry">
 <meta property="og:description" content="The Eckhardt Lab studies reactive intermediates using chemical synthesis, cryogenic spectroscopy and quantum chemistry.">
-<meta property="og:image" content="{{ site.url }}/images/eckhardt-social.png?v=3">
+<meta property="og:image" content="{{ site.url }}/images/eckhardt-social.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Eckhardt Lab – Experimental Molecular Chemistry">
+<meta property="og:image:alt" content="Eckhardt Lab – Capturing molecules. Revealing reactivity. Experimental Molecular Chemistry">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Eckhardt Lab - Experimental Molecular Chemistry">
 <meta name="twitter:description" content="The Eckhardt Lab studies reactive intermediates using chemical synthesis, cryogenic spectroscopy and quantum chemistry.">
-<meta name="twitter:image" content="{{ site.url }}/images/eckhardt-social.png?v=3">
+<meta name="twitter:image" content="{{ site.url }}/images/eckhardt-social.png?v=4">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -206,6 +206,13 @@ main .row h2:after{content:"";display:block;width:44px;height:3px;margin-top:10p
 #research{--accent:#d7c3ae}
 .funding{--accent:#795965}
 .intro{padding-block:52px var(--section-gap)}
+main .intro h1{font-size:clamp(24px,min(7.4vw,40px),40px);margin-bottom:14px;white-space:nowrap}
+@media(min-width:651px){main .intro h1{font-size:clamp(32px,4.5vw,55px)}}
+/* Fixed line breaks where there is room for them */
+.intro br.wide{display:none}
+@media(min-width:1267px){.intro br.wide{display:inline}main .intro p{max-width:none;margin-right:-26px}}
+.intro .field{margin-bottom:18px;font-size:20px;font-weight:600;line-height:1.35;color:var(--teal,#226774)}
+@media(max-width:650px){.intro .field{margin-bottom:24px;font-size:17px}}
 @media(max-width:850px){.intro{padding-top:32px}}
 .news-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 .news-tiles article{position:relative;border:1px solid var(--rule);border-radius:12px;background:white;padding:20px;transition:border-color .18s ease,box-shadow .18s ease}
@@ -457,7 +464,7 @@ main .row h2:after{content:"";display:block;width:44px;height:3px;margin-top:10p
 })();
 </script>
 
-  <main><section class="intro"><div><small>Welcome to the Eckhardt Lab</small><h1>Experimental<br>Molecular Chemistry</h1><p>We study how short-lived intermediates form and react. At the Eckhardt Lab, we combine chemical synthesis, cryogenic spectroscopy and quantum chemistry to capture these fleeting species.</p>
+  <main><section class="intro"><div><small>Welcome to the Eckhardt Lab</small><h1>Capturing molecules.<br>Revealing reactivity.</h1><div class="field">Experimental Molecular Chemistry</div><p>We expand the boundaries of molecular understanding by combining chemical <br class="wide">synthesis, innovative instrumentation, cryogenic spectroscopy, and quantum <br class="wide">chemistry to uncover how <span style="white-space:nowrap">short-lived</span> intermediates shape chemical reactivity.</p>
 <div class="group-leader">
   <a href="/ake/">Dr. Andr&eacute; K. Eckhardt</a>
   <span>ERC Starting Grant &amp; Emmy Noether Research Group Leader</span>
