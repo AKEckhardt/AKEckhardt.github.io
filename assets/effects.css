@@ -55,9 +55,15 @@ html[data-dark="true"] .profile-heading > :is(.back-to-team,.tool-open){color:#d
 html[data-dark="true"] footer a:hover{color:#d2eff2}
 html[data-dark="true"] header{--join:#7fc1ca;--join-text:#0e1826;--join-over:#a3d8df}
 html[data-dark] .tools-menu button{color:inherit}
-/* iPhone: Safari takes the colour behind the clock from a fixed strip at the very top. */
+/* iPhone: Safari colours the area behind the clock like the background of the page itself. So that background
+   has the colour of the top, and a layer above it keeps the page white or dark as before. */
 @supports (-webkit-touch-callout:none){
-  body::before{content:"";position:fixed;z-index:499;top:0;left:0;width:100%;height:6px;background-color:#dce7f2;pointer-events:none}
-  html[data-dark="true"] body::before{background-color:#1d2e43}
-  @media print{body::before{display:none}}
+  html[data-dark],html[data-dark] body{background:#dce7f2!important}
+  html[data-dark="true"],html[data-dark="true"] body{background:#1d2e43!important}
+  html[data-dark].past-top,html[data-dark].past-top body{background:white!important}
+  html[data-dark="true"].past-top,html[data-dark="true"].past-top body{background:#0e1826!important}
+  html body{position:relative;isolation:isolate}
+  body::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:white}
+  html[data-dark="true"] body::before{background:var(--page)}
+  @media print{html[data-dark][data-dark],html[data-dark][data-dark] body{background:none!important}body::before{display:none}}
 }

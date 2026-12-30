@@ -468,8 +468,8 @@ main{border-bottom:1px solid var(--rule)}
 
 <meta name="theme-color" content="#dce7f2">
 <link rel="stylesheet" href="/assets/theme.css?v=4">
-<link rel="stylesheet" href="/assets/effects.css?v=2">
-<script defer src="/assets/effects.js?v=1"></script>
+<link rel="stylesheet" href="/assets/effects.css?v=3">
+<script defer src="/assets/effects.js?v=2"></script>
 <script>
   /* Follows the light or dark setting of the device until the ring in the header is clicked. */
   function eckhardtDark() {
@@ -477,9 +477,10 @@ main{border-bottom:1px solid var(--rule)}
     try { choice = localStorage.getItem('eckhardt-theme'); } catch {}
     return choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  /* The bar with the clock on phones has the colour of the top of the page. */
+  /* The bar with the clock on phones: blue at the top of the page, then the colour of the page (see effects.js). */
   function eckhardtBar(dark) {
-    document.querySelector('meta[name=theme-color]').content = dark ? '#1d2e43' : '#dce7f2';
+    document.querySelector('meta[name=theme-color]').content = document.documentElement.classList.contains('past-top')
+      ? (dark ? '#0e1826' : '#ffffff') : (dark ? '#1d2e43' : '#dce7f2');
   }
   document.documentElement.dataset.dark = String(eckhardtDark());
   eckhardtBar(eckhardtDark());

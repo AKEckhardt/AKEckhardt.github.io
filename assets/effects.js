@@ -1,3 +1,22 @@
+/* Marks the page once the blue area at its top has been scrolled away. The bar with the clock follows that. */
+(() => {
+  const root = document.documentElement;
+  const top = document.querySelector('main .intro, main .profile-heading, main h1');
+  if (!top) return;
+  let waiting = false;
+  function look() {
+    waiting = false;
+    const below = top.matches('.intro') ? 0 : innerWidth > 700 ? 36 : 26;
+    const past = top.getBoundingClientRect().bottom + below <= 0;
+    if (past === root.classList.contains('past-top')) return;
+    root.classList.toggle('past-top', past);
+    eckhardtBar(root.dataset.dark === 'true');
+  }
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(look); } }, {passive: true});
+  addEventListener('resize', look);
+  look();
+})();
+
 /* Tiles and pictures appear softly when they are scrolled into view. Nothing is ever hidden by the
    stylesheet: without this script, with reduced motion or in print the page is simply complete. */
 (() => {
