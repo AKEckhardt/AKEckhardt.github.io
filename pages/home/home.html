@@ -426,6 +426,28 @@ main .row h2:after{content:"";display:block;width:44px;height:3px;margin-top:10p
   window.addEventListener('pageshow', close);
 })();
 </script>
+<script>
+/* Smaller once the page is scrolled, away when scrolling down, back after a short way up. */
+(() => {
+  const header = document.querySelector('body > header');
+  let last = scrollY, turn = scrollY, waiting = false;
+  function update() {
+    waiting = false;
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    header.classList.toggle('compact', y > (header.classList.contains('compact') ? 12 : 48));
+    if ((y > last) !== (last > turn)) turn = last;
+    last = y;
+    const busy = header.querySelector('[aria-expanded=true]') || header.querySelector(':focus-visible');
+    if (y < 90 || busy || turn - y > 12) header.classList.remove('away');
+    else if (y - turn > 8) header.classList.add('away');
+  }
+  addEventListener('scroll', () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }, {passive: true});
+  header.addEventListener('focusin', () => header.classList.remove('away'));
+  update();
+})();
+</script>
 
   <main><section class="intro"><div><small>Welcome to the Eckhardt Lab</small><h1>Experimental<br>Molecular Chemistry</h1><p>We study how short-lived intermediates form and react. At the Eckhardt Lab, we combine chemical synthesis, cryogenic spectroscopy and quantum chemistry to capture these fleeting species.</p>
 <div class="group-leader">

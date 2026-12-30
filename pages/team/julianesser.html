@@ -554,6 +554,28 @@ main{border-bottom:1px solid var(--rule)}
   window.addEventListener('pageshow', close);
 })();
 </script>
+<script>
+/* Smaller once the page is scrolled, away when scrolling down, back after a short way up. */
+(() => {
+  const header = document.querySelector('body > header');
+  let last = scrollY, turn = scrollY, waiting = false;
+  function update() {
+    waiting = false;
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    header.classList.toggle('compact', y > (header.classList.contains('compact') ? 12 : 48));
+    if ((y > last) !== (last > turn)) turn = last;
+    last = y;
+    const busy = header.querySelector('[aria-expanded=true]') || header.querySelector(':focus-visible');
+    if (y < 90 || busy || turn - y > 12) header.classList.remove('away');
+    else if (y - turn > 8) header.classList.add('away');
+  }
+  addEventListener('scroll', () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }, {passive: true});
+  header.addEventListener('focusin', () => header.classList.remove('away'));
+  update();
+})();
+</script>
 
     <main class="lab-julianesser">
       <!--
