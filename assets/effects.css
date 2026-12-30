@@ -1,0 +1,57 @@
+/* Quiet effects: every tile grows a little under the mouse, and its picture with it. Nothing is cut off.
+   effects.js sets --zoom so that small and large tiles grow by the same few pixels, and moves things while scrolling. */
+html main :is(.grid a,.news-tiles article,.research-card,.member-card,.funders > *,.news-item,:is(.year-group,.paper-cards) .classic-paper,.profile-card:not(:has(.classic-paper)),.alumni-group,.member-sidebar){transition:border-color .25s ease,box-shadow .25s ease,scale .35s cubic-bezier(.22,.8,.2,1)}
+main :is(.toc img,.news-image img,.member-photo > *,.portrait-image,.visit-grid img,.research-stage,.research-icon){transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  main :is(.grid a,.news-tiles article,.research-card,.member-card,.funders > *,.news-item,:is(.year-group,.paper-cards) .classic-paper,.profile-card:not(:has(.classic-paper)),.alumni-group,.member-sidebar):hover{scale:var(--zoom,1.012)}
+  main :is(.grid a,.news-tiles article,.research-card,.member-card,.funders > *,.news-item,:is(.year-group,.paper-cards) .classic-paper,.profile-card:not(:has(.classic-paper)),.alumni-group,.member-sidebar):hover :is(.toc img,.news-image img,.member-photo > *,.portrait-image,.visit-grid img,.research-stage,.research-icon){transform:scale(1.025)}
+}
+main :is(.grid a,.news-tiles article,.research-card,.member-card,.funders > *,.news-item,:is(.year-group,.paper-cards) .classic-paper,.profile-card:not(:has(.classic-paper)),.alumni-group,.member-sidebar):hover{border-color:#639ca6;box-shadow:0 14px 34px -18px #071e3966}
+@media(prefers-reduced-motion:reduce){html main :is(img,.research-stage,.research-icon,.grid a,.news-tiles article,.research-card,.member-card,.funders > *,.news-item,:is(.year-group,.paper-cards) .classic-paper,.profile-card:not(:has(.classic-paper)),.alumni-group,.member-sidebar){transition:none}}
+
+/* The colours of the top. They return behind the title of every page and behind the footer. */
+html{--from:#d8e5f2;--mid:#e8f0f8;--to:#d8e5f2;--glow-a:#b8cee480;--glow-b:#ffffff99;--glow-c:#c3d5e880}
+html[data-dark="true"]{--from:#1b2d42;--mid:#152233;--to:#192a3e;--glow-a:#35526d66;--glow-b:#2c435c4d;--glow-c:#2c435c66}
+html{--base:linear-gradient(115deg,var(--from),var(--mid) 46%,var(--to))}
+html body{--band:radial-gradient(circle at 20px 0,var(--glow-a),transparent 350px),radial-gradient(circle at calc(100% - 260px) 60%,var(--glow-b),transparent 380px),radial-gradient(circle at 48% 150%,var(--glow-c),transparent 280px),var(--base)}
+main section.background > :is(h1,.profile-heading),main .legal > h1{position:relative;isolation:isolate;margin-bottom:76px}
+main section.background > :is(h1,.profile-heading)::before,main .legal > h1::before{
+  content:"";position:absolute;z-index:-1;inset:-148px calc(50% - 50vw) -36px;border-radius:0 0 44px 44px;background:var(--band)}
+footer{position:relative;isolation:isolate;margin-top:36px}
+html footer{background:none}
+footer::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);border-radius:44px 44px 0 0;background:var(--band)}
+html body > main,main > section:last-of-type{border-bottom:0}
+@media(max-width:850px){main section.background > :is(h1,.profile-heading)::before,main .legal > h1::before{top:-132px;border-radius:0 0 30px 30px}footer::before{border-radius:30px 30px 0 0}}
+@media(max-width:700px){main section.background > :is(h1,.profile-heading)::before,main .legal > h1::before{top:-116px;bottom:-26px}main section.background > :is(h1,.profile-heading),main .legal > h1{margin-bottom:54px}}
+
+/* Top of the homepage */
+main .intro{position:relative;isolation:isolate;border-bottom:0;padding-block:40px 64px;margin-bottom:12px}
+.intro-glow{position:absolute;z-index:-1;inset:-104px calc(50% - 50vw) 0;overflow:hidden;
+  background:var(--base);border-radius:0 0 44px 44px}
+.intro-glow i{position:absolute;border-radius:50%;translate:0 calc(var(--drift,0)*var(--speed)*1px);will-change:translate}
+.intro-glow i:nth-child(1){--speed:.22;width:700px;height:700px;left:-330px;top:-350px;background:radial-gradient(closest-side,var(--glow-a),transparent)}
+.intro-glow i:nth-child(2){--speed:.12;width:760px;height:760px;right:-120px;top:-60px;background:radial-gradient(closest-side,var(--glow-b),transparent)}
+.intro-glow i:nth-child(3){--speed:-.1;width:560px;height:560px;left:34%;bottom:-360px;background:radial-gradient(closest-side,var(--glow-c),transparent)}
+main .intro small{color:#5c3f4b}
+main .intro .logo-slot img{mix-blend-mode:multiply}
+@media(max-width:850px){.intro-glow{top:-88px;border-radius:0 0 30px 30px}main .intro{padding-block:36px 40px}}
+
+/* Dark */
+html[data-dark="true"] header{--glass:#22364bb8;--glass-edge:#ffffff14;--glass-line:#00000059;--glass-shadow:#000000d9;background:var(--glass)}
+html[data-dark="true"] #tools-links{background:#1d2e42;border-color:#ffffff1f}
+html[data-dark="true"] main .intro small{color:#e0c2cc}
+html[data-dark="true"] main .intro .logo-slot img{mix-blend-mode:normal}
+html[data-dark="true"] .research-stage{filter:brightness(.86)}
+html[data-dark="true"] :is(.research-card:hover,.research-card.open) .research-stage{filter:none}
+html[data-dark="true"] main :is(.grid a,.news-tiles article,.research-card,.member-card,.funders > *,.news-item,:is(.year-group,.paper-cards) .classic-paper,.profile-card:not(:has(.classic-paper)),.alumni-group,.member-sidebar):hover{border-color:var(--teal);box-shadow:0 14px 34px -18px #000}
+@media(max-width:850px){html[data-dark="true"] header:has(.nav-toggle[aria-expanded=true]){--glass:#1b2c3f}}
+@media print{.intro-glow,main h1::before,main .profile-heading::before,footer::before{display:none!important}}
+@media(max-width:850px){.intro-glow i:nth-child(1){opacity:.55}}
+/* Text on the petrol of titles and footer */
+html[data-dark] footer{color:#1f3548}
+html[data-dark] .profile-heading > :is(.back-to-team,.tool-open){color:#0f434d}
+html[data-dark="true"] footer{color:#edf3f6}
+html[data-dark="true"] .profile-heading > :is(.back-to-team,.tool-open){color:#d2eff2}
+html[data-dark="true"] footer a:hover{color:#d2eff2}
+html[data-dark="true"] header{--join:#7fc1ca;--join-text:#0e1826;--join-over:#a3d8df}
+html[data-dark] .tools-menu button{color:inherit}

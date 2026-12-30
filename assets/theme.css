@@ -17,7 +17,7 @@ html[data-dark="true"]{
   --background:#0e1826; --background-alt:#152233; --light-gray:#2c3d4f; --gray:#93a2af; --dark-gray:#b9c5cf; --overlay:#00000060;
   background:#0e1826;
 }
-html[data-dark="true"] :is(body,header,footer,main > section.background){background:var(--page)}
+html[data-dark="true"] :is(body,footer,main > section.background){background:var(--page)}
 html[data-dark="true"] footer{color:var(--copy)}
 
 /* Tiles */
@@ -30,13 +30,12 @@ html[data-dark="true"] :is(.intro p,.group-leader span,.news-copy,.news-tiles p,
 /* Links and controls */
 html[data-dark="true"] .alumni-symbol{background:var(--raised)}
 html[data-dark="true"] :is(.member-card,.tool-notice,.lab-tools,main) :is(.member-links a,.tool-open):hover{background:var(--raised);border-color:var(--teal)}
-html[data-dark="true"] :is(.link,.card-toggle,.member-card i,.classic-paper .paper-links a,.news-tiles .card-more a,.group-leader a:hover,main a:hover,header a:hover,footer a:hover,#main-nav [aria-current=page]:hover,.tools-menu button[aria-expanded=true],#tools-links a:is(:hover,:focus-visible)){color:var(--teal)}
+html[data-dark="true"] :is(.link,.card-toggle,.member-card i,.classic-paper .paper-links a,.news-tiles .card-more a,.group-leader a:hover,main a:hover,.brand a:hover,footer a:hover,#tools-links a:is(:hover,:focus-visible)){color:var(--teal)}
 html[data-dark="true"] #tools-links a:is(:hover,:focus-visible){background:var(--raised)}
 html[data-dark="true"] :is(.list-filter :is(select,input),.card-button){background-color:var(--tile);border-color:#4a5f73;color:var(--ink)}
 html[data-dark="true"] .card-button:hover{background:var(--raised);border-color:var(--teal)}
 @media(max-width:850px){
   html[data-dark="true"] #tools-links{background:var(--tile)}
-  html[data-dark="true"] #main-nav [aria-current=page]{color:var(--teal)}
 }
 
 /* Funders: versions of the logos with light lettering, made for the dark tiles. */
@@ -46,9 +45,9 @@ html[data-dark="true"] main :is(.toc,.news-image,.research-card) img{border-radi
 
 /* Pictures are toned down, not the logo and the icons. They light up under the mouse and
    in an open tile. The change is soft only then: with a transition back, Firefox can leave a closed tile bright. */
-html[data-dark="true"] main :is(.toc,.news-image,.research-card,.visit-grid,.member-photo,.portrait-wrapper) img{filter:brightness(.86)}
-html[data-dark="true"] main .open :is(.toc,.news-image,.research-card,.visit-grid,.member-photo,.portrait-wrapper,article,div) img,html[data-dark="true"] main .research-card.open img{filter:none;transition:filter .25s ease-out}
-@media(hover:hover){html[data-dark="true"] main :is(.toc,.news-image,.research-card,.visit-grid,.member-photo,.portrait-wrapper) img:hover{filter:none;transition:filter .25s ease-out}}
+html[data-dark="true"] main :is(.toc,.news-image,.visit-grid,.member-photo,.portrait-wrapper) img{filter:brightness(.86)}
+html[data-dark="true"] main .open :is(.toc,.news-image,.visit-grid,.member-photo,.portrait-wrapper,article,div) img,html[data-dark="true"] main .research-card.open img{filter:none;transition:filter .25s ease-out}
+@media(hover:hover){html[data-dark="true"] main :is(.toc,.news-image,.visit-grid,.member-photo,.portrait-wrapper) img:hover{filter:none;transition:filter .25s ease-out,transform .5s cubic-bezier(.22,.8,.2,1)}}
 html[data-dark="true"] .funders img{filter:brightness(.86)}
 @media(hover:hover){html[data-dark="true"] .funders > :hover img{filter:none;transition:filter .25s ease-out}}
 @media(prefers-reduced-motion:reduce){html[data-dark="true"] main img{transition:none!important}}

@@ -99,7 +99,7 @@ permalink: "/blog/"
   
 
   
-    <link href="/_styles/classic-publications.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/classic-publications.css?v=cards29" rel="stylesheet">
   
 
   
@@ -111,7 +111,7 @@ permalink: "/blog/"
   
 
   
-    <link href="/_styles/contact.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/contact.css?v=cards29" rel="stylesheet">
   
 
   
@@ -159,11 +159,11 @@ permalink: "/blog/"
   
 
   
-    <link href="/_styles/lab-news.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/lab-news.css?v=cards29" rel="stylesheet">
   
 
   
-    <link href="/_styles/lab.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/lab.css?v=cards29" rel="stylesheet">
   
 
   
@@ -203,7 +203,7 @@ permalink: "/blog/"
   
 
   
-    <link href="/_styles/research-topics.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/research-topics.css?v=cards29" rel="stylesheet">
   
 
   
@@ -270,46 +270,89 @@ permalink: "/blog/"
 <link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/icon.png">
 <style>
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-greek-wght-normal.woff2') format('woff2');unicode-range:U+0370-03FF}
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('../assets/lib/inter/files/inter-greek-wght-normal.woff2') format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('../assets/lib/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('../assets/lib/inter/files/inter-latin-wght-normal.woff2') format('woff2')}
 </style>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;--ink:#071e39;--m:#795965;--rule:#dfe5e7}
-html body{margin:0 auto;width:min(1140px,90%);font:16px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:white}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip;--ink:#071e39;--m:#795965;--rule:#dfe5e7}
+html body{box-sizing:border-box;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0 auto;padding-top:104px;width:min(1140px,90%);font:16px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:white}
 header a,footer a{color:inherit;text-decoration:none}
-header a:hover,footer a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
+header .brand a:hover,footer a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
 header,header nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-header{padding:24px 0;border-bottom:1px solid var(--rule)}
 .brand{font-size:27px;letter-spacing:-1px;font-weight:700;gap:12px}
 .ring{width:43px;height:43px;display:block}
 
-header nav{font-weight:600;font-size:18px;gap:clamp(14px,1.65vw,24px)}
-
-@media(max-width:1120px){header nav{width:100%;justify-content:flex-start}}
+/* The menu floats above the page as a pane of frosted glass. It starts large and gets smaller once the
+   page is scrolled. It leaves when scrolling down and returns when scrolling up, see header.html. */
+header{
+  --glass:#eef4fac7;--glass-edge:#ffffffd9;--glass-line:#24507c26;--glass-shadow:#1a3d6159;
+  position:fixed;z-index:500;top:14px;left:50%;translate:-50% 0;
+  width:calc(min(1140px,90%) + 48px);max-width:calc(100% - 20px);padding:14px 24px;border-radius:38px;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:0 0 0 1px var(--glass-line),inset 0 0 0 1px var(--glass-edge),0 12px 36px -16px var(--glass-shadow);
+  transition:width .45s cubic-bezier(.22,.8,.2,1),padding .35s cubic-bezier(.22,.8,.2,1),top .35s,translate .35s cubic-bezier(.22,.8,.2,1),visibility .35s;
+}
+header.away{translate:-50% calc(-100% - 44px);visibility:hidden}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{--glass:#eef4fa}}
+.brand,.brand .ring,header nav{transition:font-size .35s cubic-bezier(.22,.8,.2,1),width .35s cubic-bezier(.22,.8,.2,1),height .35s cubic-bezier(.22,.8,.2,1),gap .35s}
+header nav{font-weight:600;font-size:clamp(15px,1.5vw,18px);gap:clamp(12px,1.6vw,24px);flex-wrap:nowrap}
+@media(min-width:851px){
+  header,.brand{flex-wrap:nowrap}
+  header{gap:16px}
+  header nav{white-space:nowrap}
+  .brand{white-space:nowrap}
+  .brand a{font-size:clamp(21px,2.2vw,27px)}
+  header.compact{top:10px;width:min(1040px,90% + 24px);padding-block:6px}
+  .compact .ring{width:34px;height:34px}
+  .compact .brand{font-size:22px}.compact .brand a{font-size:min(22px,2.2vw)}
+  header.compact nav{font-size:clamp(14.5px,1.4vw,16px)}
+}
+/* The page you are on: a line in the first colour of the logo ring. It also appears under the mouse. */
+#main-nav > a,.tools-menu button{position:relative;padding-block:8px;text-decoration:none}
+#main-nav > a::before,.tools-menu button::before{
+  content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;border-radius:2px;
+  background:#a7c4b8;
+  transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,.8,.2,1)}
+#main-nav > a:is(:hover,:focus-visible,[aria-current])::before,.tools-menu button:is(:hover,:focus-visible,[aria-expanded=true],.current)::before{transform:none}
+@media(min-width:851px) and (max-width:960px){header{padding-inline:16px;gap:12px}.brand{gap:10px}header nav,header.compact nav{font-size:14.5px;gap:11px}}
+/* Join us stands out as a filled button. On its own page it gets a ring instead of the line. */
+header #main-nav .join-button{padding:8px 17px;border-radius:999px;background:var(--join,#294d72);color:var(--join-text,white);white-space:nowrap;transition:background .25s ease,box-shadow .25s ease,scale .35s cubic-bezier(.22,.8,.2,1)}
+header #main-nav .join-button::before{display:none}
+header #main-nav .join-button:is(:hover,:focus-visible){background:var(--join-over,#1d3a58);box-shadow:0 8px 18px -8px #071e3999}
+header #main-nav .join-button[aria-current]{box-shadow:0 0 0 3px #a7c4b8}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){header #main-nav .join-button:hover{scale:1.04}}
+@media(min-width:851px) and (max-width:960px){header #main-nav .join-button{padding-inline:12px}}
+@media(max-width:850px){header #main-nav .join-button{justify-content:center;margin:8px 0 6px}}
+@media(prefers-reduced-motion:reduce){header,.brand,.brand .ring,header nav,#main-nav > a::before,.tools-menu button::before{transition:none}}
+@media print{html body{display:block}header{position:static;translate:none;box-shadow:none}html body{padding-top:0}}
 .tools-menu{position:relative}
-.tools-menu button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit}
+.tools-menu button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;margin:0;padding-inline:0;font:inherit;color:inherit}
 .tools-menu button::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-bottom:3px}
 .tools-menu button[aria-expanded=true]{color:#226774}
-#tools-links{position:absolute;top:100%;left:0;z-index:100;background:white;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 22px #071e391a;padding:6px;width:max-content;max-width:90vw}
-#tools-links a{display:block;padding:9px 14px;text-align:left}
-#tools-links a:hover,#tools-links a:focus-visible{background:#edf5f5;color:#226774;text-decoration:none}
+#tools-links{position:absolute;top:100%;left:0;z-index:100;background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 34px -12px #071e3947;padding:6px;width:max-content;max-width:90vw}
+#tools-links a{display:block;border-radius:9px;text-decoration:none;padding:9px 14px;text-align:left}
+#tools-links a:hover,#tools-links a:focus-visible{background:#e6eef7;color:#294d72;text-decoration:none}
 #tool[hidden]{display:none}
 #tool:not([hidden]){display:block;width:100%;border:0}
-header,footer{background:white;text-align:left}
+body > main{flex:1 0 auto;width:100%;min-width:0}
+footer{text-align:left}
 footer{padding:32px 0;color:#435361;font-size:14px}
 main{border-bottom:1px solid var(--rule)}
 .nav-toggle{display:none}
 @media(max-width:850px){
-  header{gap:10px;padding:14px 0}
+  html{scroll-padding-top:64px}
+  html body{padding-top:88px}
+  header{gap:0 10px;top:10px;width:calc(100% - 20px);padding:8px 14px 8px 16px;border-radius:30px}
+  header:has(.nav-toggle[aria-expanded=true]){--glass:#f1f6fb;max-height:calc(100dvh - 20px);overflow-y:auto}
   header .brand{font-size:clamp(22px,6vw,27px);gap:9px}
   .nav-toggle:not([hidden]){display:grid;place-items:center;width:44px;height:44px;background:none;color:var(--ink);border:0;padding:0;cursor:pointer}
   .nav-toggle[aria-expanded=false] path:last-child,.nav-toggle[aria-expanded=true] path:first-child,
   .nav-toggle:not([hidden])[aria-expanded=false] + nav{display:none}
-  header #main-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;font-size:16px;border-top:1px solid var(--rule);padding-top:6px}
+  header #main-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;width:100%;font-size:16px;border-top:1px solid var(--rule);margin-top:6px;padding-block:6px}
   #main-nav > a,#main-nav .tools-menu button{display:flex;align-items:center;width:100%;min-height:44px}
-  #main-nav [aria-current=page]{color:#226774}
+  #main-nav > a::before,.tools-menu button::before{right:auto;width:52px;bottom:5px}
   #main-nav .tools-menu button{justify-content:space-between;padding-right:10px}
   #main-nav .tools-menu button[aria-expanded=true]::after{transform:rotate(225deg)}
   #tools-links{position:static;width:100%;border:0;box-shadow:none;background:#f3f7f7;padding:4px}
@@ -337,7 +380,9 @@ main{border-bottom:1px solid var(--rule)}
 </style>
 
 
-<link rel="stylesheet" href="/assets/theme.css?v=3">
+<link rel="stylesheet" href="/assets/theme.css?v=4">
+<link rel="stylesheet" href="/assets/effects.css?v=1">
+<script defer src="/assets/effects.js?v=1"></script>
 <script>
   /* Follows the light or dark setting of the device until the ring in the header is clicked. */
   function eckhardtDark() {
@@ -408,9 +453,9 @@ main{border-bottom:1px solid var(--rule)}
     })();
   </script>
   <button type="button" class="nav-toggle" hidden aria-controls="main-nav" aria-expanded="false" aria-label="Menu">
-    <svg aria-hidden="true" width="26" height="26" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <path d="M3 5h18M3 12h18M3 19h18"></path>
-      <path d="M5 5l14 14M19 5L5 19"></path>
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 5h18M3 12h18M3 19h18"/>
+      <path d="M5 5l14 14M19 5L5 19"/>
     </svg>
   </button>
   <nav id="main-nav" aria-label="Main">
@@ -478,10 +523,10 @@ main{border-bottom:1px solid var(--rule)}
       <a aria-current="page" href="/blog/">News</a>
     
       
-      <a href="/join/">Join us</a>
+      <a href="/contact/">Contact</a>
     
       
-      <a href="/contact/">Contact</a>
+      <a class="join-button" href="/join/">Join us</a>
     
   </nav>
 </header>
@@ -587,28 +632,28 @@ main{border-bottom:1px solid var(--rule)}
     </div>
   </article>
   <article class="news-item" id="june-and-july-2026">
-    <div class="news-image"><a href="https://www.solvation.de/news/current-news/detail/resolv-summer-camp-2026-a-week-full-of-research-experiments-and-exploration"><img width="545" height="363" alt="Gloved and bare hands holding vials with small bouncy balls – read the RESOLV Summer Camp 2026 article" loading="lazy" src="/images/news45.jpg"/></a></div>
+    <div class="news-image"><img width="545" height="363" alt="Gloved and bare hands holding vials with small bouncy balls" loading="lazy" src="/images/news45.jpg"/></div>
     <div class="news-copy">
       <h3>June and July 2026</h3>
-      <div class="clip-text">André gave an invited seminar at the University of Cologne and presented the group's research at RUB as part of his <i>Habilitation</i> process. Alina Miftakhova started her BSc thesis project – good luck, Alina! <a href="/alumni/">Kasmita Singha</a> successfully completed her RESOLV internship. We also contributed to the <a href="https://www.solvation.de/news/current-news/detail/resolv-summer-camp-2026-a-week-full-of-research-experiments-and-exploration">RESOLV Summer Camp 2026</a>, giving young students hands-on insights into everyday scientific research. The students successfully synthesized their own bouncy balls.</div>
+      <div class="clip-text">André gave an invited seminar at the University of Cologne and presented the group's research at RUB as part of his <i>Habilitation</i> process. Alina Miftakhova started her BSc thesis project – good luck, Alina! <a href="/alumni/">Kasmita Singha</a> successfully completed her RESOLV internship. We also contributed to the RESOLV Summer Camp 2026, giving young students hands-on insights into everyday scientific research. The students successfully synthesized their own bouncy balls.</div>
     </div>
   </article>
   <article class="news-item" id="may-2026">
-    <div class="news-image"><a href="https://www.solvation.de/news/current-news/detail/summer-school-solvation-science-2026"><img width="545" height="363" alt="Large group photo under trees – read the RESOLV Summer School 2026 article" loading="lazy" src="/images/news44.jpg"/></a></div>
+    <div class="news-image"><img width="545" height="363" alt="Large group photo under trees" loading="lazy" src="/images/news44.jpg"/></div>
     <div class="news-copy">
       <h3>May 2026</h3>
-      <div class="clip-text"><a href="/alumni/">Kasmita Singha</a> joined our group for an internship as part of <a href="https://www.solvation.de/education/undergraduate-exchange">RESOLV's undergraduate exchange program</a>. Welcome, Kasmita! Yunus Icer started an in-depth practical in our group. We also participated in the <a href="https://www.solvation.de/news/current-news/detail/summer-school-solvation-science-2026">RESOLV Summer School 2026</a>, bringing together young researchers for lectures, hands-on modules, and scientific exchange.</div>
+      <div class="clip-text"><a href="/alumni/">Kasmita Singha</a> joined our group for an internship as part of RESOLV's undergraduate exchange program. Welcome, Kasmita! Yunus Icer started an in-depth practical in our group. We also participated in the RESOLV Summer School 2026, bringing together young researchers for lectures, hands-on modules, and scientific exchange.</div>
     </div>
   </article>
   <article class="news-item" id="april-2026">
     <div class="news-image"><img width="579" height="776" alt="Vladimir wearing a handmade doctoral hat decorated with photos" loading="lazy" src="/images/news43.jpg"/></div>
     <div class="news-copy">
       <h3>April 2026</h3>
-      <div class="clip-text">As the group’s very first PhD student, Vladimir has successfully defended his doctoral thesis, which is another milestone for both him and the entire group. Congratulations, Vladimir! Kristin and Julian also took part in the RESOLV-organized <a href="https://www.solvation.de/news/current-news/detail/girls-day-2026-at-resolv-a-day-in-the-life-of-a-scientist">Girls’ Day 2026</a>, where they helped introduce young students to a day in the life of a scientist.</div>
+      <div class="clip-text">As the group’s very first PhD student, Vladimir has successfully defended his doctoral thesis, which is another milestone for both him and the entire group. Congratulations, Vladimir! Kristin and Julian also took part in the RESOLV-organized Girls’ Day 2026, where they helped introduce young students to a day in the life of a scientist.</div>
     </div>
   </article>
   <article class="news-item" id="march-2026">
-    <div class="news-image"><a href="https://www.solvation.de/news/current-news/detail/diving-into-the-next-era-resolv-officially-launched-its-third-funding-period"><img width="579" height="614" alt="The Eckhardt Lab at the RESOLV Klausurtagung – read the article on the launch of RESOLV's third funding period" loading="lazy" src="/images/news42.jpg"/></a></div>
+    <div class="news-image"><img width="579" height="614" alt="The Eckhardt Lab at the RESOLV Klausurtagung" loading="lazy" src="/images/news42.jpg"/></div>
     <div class="news-copy">
       <h3>March 2026</h3>
       <div class="clip-text">André presented our research at the Chemiedozenten&shy;tagung 2026 in Essen and met <a href="https://www.tu-ilmenau.de/universitaet/fakultaeten/fakultaet-mathematik-und-naturwissenschaften/profil/institute-und-fachgebiete/institut-fuer-chemie-und-biotechnik/profil/juniorprofessur-fachgebiet-physikalische-chemie/team">Jun.-Prof. Dr. Robert Geitner</a>. Based on Robert's graph neural network for the prediction of <sup>31</sup>P NMR shifts, André vibe-coded a simple accessible <a href="/31pnmr/">webapp</a>. Most group members attended the RESOLV Klausur&shy;tagung, the official opening of the Research Center Chemical Sciences and Sustainability, and the launch of RESOLV3. Kristin was awarded a <a href="https://www.vci.de/fonds/stipendien/kekule-stipendium/seiten-2.jsp">Kekulé fellowship</a>. Congratulations! Soham's internship ended and we welcome Barbara for the next three months.</div>
@@ -700,14 +745,14 @@ main{border-bottom:1px solid var(--rule)}
     <div class="news-image"><a href="/alumni/"><img width="1100" height="1239" alt="Dilara Korkut holding her bound Bachelor's thesis in the lab – go to the alumni page" loading="lazy" src="/images/news31.webp"/></a></div>
     <div class="news-copy">
       <h3>March 2025</h3>
-      <div class="clip-text">Ben Vöth and Margarita Shishkova joined the group for an in-depth practical. Welcome to our group! Check out our new preprint about the <a href="https://doi.org/10.26434/chemrxiv-2025-6ksdm">Generation and UV-Photolysis of <i>N</i>-methyleneformamide</a>! Viktor, Anahita, Adrián and André participated in the <a href="https://www.solvation.de/news/current-news/detail/klausurtagung-2025">RESOLV Klausur&shy;tagung</a>. André attended the Chemiedozenten&shy;tagung in Braunschweig. Dilara finished her Bachelor's thesis. Congratulations!</div>
+      <div class="clip-text">Ben Vöth and Margarita Shishkova joined the group for an in-depth practical. Welcome to our group! Check out our new preprint about the <a href="https://doi.org/10.26434/chemrxiv-2025-6ksdm">Generation and UV-Photolysis of <i>N</i>-methyleneformamide</a>! Viktor, Anahita, Adrián and André participated in the RESOLV Klausur&shy;tagung. André attended the Chemiedozenten&shy;tagung in Braunschweig. Dilara finished her Bachelor's thesis. Congratulations!</div>
     </div>
   </article>
   <article class="news-item" id="february-2025">
     <div class="news-image"><a href="https://doi.org/10.1021/acs.jpclett.5c00117"><img width="616" height="476" alt="Energy diagram of hydrogen tunneling between two glycine imine rotamers – read the paper in J. Phys. Chem. Lett." loading="lazy" src="/images/news30.jpg"/></a></div>
     <div class="news-copy">
       <h3>February 2025</h3>
-      <div class="clip-text">Dominik Schreiner joined the group for an in-depth practical and Moulay Driss Mellaoui for a research stay as part of the <a href="https://www.solvation.de/education/student-challenge/6-eckhardt-group">RESOLV Student Challenge</a>. Welcome to our group! Our new paper is online: H-Tunneling Rotamerization in Glycine Imine. <a href="https://doi.org/10.1021/acs.jpclett.5c00117">Check it out!</a></div>
+      <div class="clip-text">Dominik Schreiner joined the group for an in-depth practical and Moulay Driss Mellaoui for a research stay as part of the RESOLV Student Challenge. Welcome to our group! Our new paper is online: H-Tunneling Rotamerization in Glycine Imine. <a href="https://doi.org/10.1021/acs.jpclett.5c00117">Check it out!</a></div>
     </div>
   </article>
   <article class="news-item" id="january-2025">
@@ -740,7 +785,7 @@ main{border-bottom:1px solid var(--rule)}
     <div class="news-image"><a href="/team/"><img width="1100" height="674" alt="Portraits of Ivan Shchus and Olga Vorobyova on a wooded footbridge – go to the team page" loading="lazy" src="/images/news26.webp"/></a></div>
     <div class="news-copy">
       <h3>September 2024</h3>
-      <div class="clip-text">Ivan Shchus and Olga Vorobyova won a research stay in our group in the <a href="https://www.solvation.de/education/student-challenge/6-eckhardt-group">RESOLV Student Challenge "Your Step into Solvation Science"</a>. They will stay with us for the next three months and investigate cryosolvation effects.</div>
+      <div class="clip-text">Ivan Shchus and Olga Vorobyova won a research stay in our group in the RESOLV Student Challenge "Your Step into Solvation Science". They will stay with us for the next three months and investigate cryosolvation effects.</div>
     </div>
   </article>
   <article class="news-item" id="august-2024">
@@ -965,7 +1010,7 @@ main{border-bottom:1px solid var(--rule)}
     const before = card.getBoundingClientRect().top;
     set(card, open);
     // Keep the card in place while the others move. A closed card stays in view.
-    const top = open ? before : Math.max(before, 20);
+    const top = open ? before : Math.max(before, 90);
     scrollBy({top: card.getBoundingClientRect().top - top, behavior: 'instant'});
   }
 

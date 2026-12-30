@@ -99,7 +99,7 @@ permalink: "/research/"
   
 
   
-    <link href="/_styles/classic-publications.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/classic-publications.css?v=cards29" rel="stylesheet">
   
 
   
@@ -111,7 +111,7 @@ permalink: "/research/"
   
 
   
-    <link href="/_styles/contact.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/contact.css?v=cards29" rel="stylesheet">
   
 
   
@@ -159,11 +159,11 @@ permalink: "/research/"
   
 
   
-    <link href="/_styles/lab-news.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/lab-news.css?v=cards29" rel="stylesheet">
   
 
   
-    <link href="/_styles/lab.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/lab.css?v=cards29" rel="stylesheet">
   
 
   
@@ -203,7 +203,7 @@ permalink: "/research/"
   
 
   
-    <link href="/_styles/research-topics.css?v=cards28" rel="stylesheet">
+    <link href="/_styles/research-topics.css?v=cards29" rel="stylesheet">
   
 
   
@@ -336,46 +336,89 @@ permalink: "/research/"
 <link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/icon.png">
 <style>
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-greek-wght-normal.woff2') format('woff2');unicode-range:U+0370-03FF}
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('/assets/lib/inter/files/inter-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('../assets/lib/inter/files/inter-greek-wght-normal.woff2') format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('../assets/lib/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url('../assets/lib/inter/files/inter-latin-wght-normal.woff2') format('woff2')}
 </style>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;--ink:#071e39;--m:#795965;--rule:#dfe5e7}
-html body{margin:0 auto;width:min(1140px,90%);font:16px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:white}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip;--ink:#071e39;--m:#795965;--rule:#dfe5e7}
+html body{box-sizing:border-box;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0 auto;padding-top:104px;width:min(1140px,90%);font:16px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:white}
 header a,footer a{color:inherit;text-decoration:none}
-header a:hover,footer a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
+header .brand a:hover,footer a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
 header,header nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-header{padding:24px 0;border-bottom:1px solid var(--rule)}
 .brand{font-size:27px;letter-spacing:-1px;font-weight:700;gap:12px}
 .ring{width:43px;height:43px;display:block}
 
-header nav{font-weight:600;font-size:18px;gap:clamp(14px,1.65vw,24px)}
-
-@media(max-width:1120px){header nav{width:100%;justify-content:flex-start}}
+/* The menu floats above the page as a pane of frosted glass. It starts large and gets smaller once the
+   page is scrolled. It leaves when scrolling down and returns when scrolling up, see header.html. */
+header{
+  --glass:#eef4fac7;--glass-edge:#ffffffd9;--glass-line:#24507c26;--glass-shadow:#1a3d6159;
+  position:fixed;z-index:500;top:14px;left:50%;translate:-50% 0;
+  width:calc(min(1140px,90%) + 48px);max-width:calc(100% - 20px);padding:14px 24px;border-radius:38px;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:0 0 0 1px var(--glass-line),inset 0 0 0 1px var(--glass-edge),0 12px 36px -16px var(--glass-shadow);
+  transition:width .45s cubic-bezier(.22,.8,.2,1),padding .35s cubic-bezier(.22,.8,.2,1),top .35s,translate .35s cubic-bezier(.22,.8,.2,1),visibility .35s;
+}
+header.away{translate:-50% calc(-100% - 44px);visibility:hidden}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{--glass:#eef4fa}}
+.brand,.brand .ring,header nav{transition:font-size .35s cubic-bezier(.22,.8,.2,1),width .35s cubic-bezier(.22,.8,.2,1),height .35s cubic-bezier(.22,.8,.2,1),gap .35s}
+header nav{font-weight:600;font-size:clamp(15px,1.5vw,18px);gap:clamp(12px,1.6vw,24px);flex-wrap:nowrap}
+@media(min-width:851px){
+  header,.brand{flex-wrap:nowrap}
+  header{gap:16px}
+  header nav{white-space:nowrap}
+  .brand{white-space:nowrap}
+  .brand a{font-size:clamp(21px,2.2vw,27px)}
+  header.compact{top:10px;width:min(1040px,90% + 24px);padding-block:6px}
+  .compact .ring{width:34px;height:34px}
+  .compact .brand{font-size:22px}.compact .brand a{font-size:min(22px,2.2vw)}
+  header.compact nav{font-size:clamp(14.5px,1.4vw,16px)}
+}
+/* The page you are on: a line in the first colour of the logo ring. It also appears under the mouse. */
+#main-nav > a,.tools-menu button{position:relative;padding-block:8px;text-decoration:none}
+#main-nav > a::before,.tools-menu button::before{
+  content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;border-radius:2px;
+  background:#a7c4b8;
+  transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,.8,.2,1)}
+#main-nav > a:is(:hover,:focus-visible,[aria-current])::before,.tools-menu button:is(:hover,:focus-visible,[aria-expanded=true],.current)::before{transform:none}
+@media(min-width:851px) and (max-width:960px){header{padding-inline:16px;gap:12px}.brand{gap:10px}header nav,header.compact nav{font-size:14.5px;gap:11px}}
+/* Join us stands out as a filled button. On its own page it gets a ring instead of the line. */
+header #main-nav .join-button{padding:8px 17px;border-radius:999px;background:var(--join,#294d72);color:var(--join-text,white);white-space:nowrap;transition:background .25s ease,box-shadow .25s ease,scale .35s cubic-bezier(.22,.8,.2,1)}
+header #main-nav .join-button::before{display:none}
+header #main-nav .join-button:is(:hover,:focus-visible){background:var(--join-over,#1d3a58);box-shadow:0 8px 18px -8px #071e3999}
+header #main-nav .join-button[aria-current]{box-shadow:0 0 0 3px #a7c4b8}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){header #main-nav .join-button:hover{scale:1.04}}
+@media(min-width:851px) and (max-width:960px){header #main-nav .join-button{padding-inline:12px}}
+@media(max-width:850px){header #main-nav .join-button{justify-content:center;margin:8px 0 6px}}
+@media(prefers-reduced-motion:reduce){header,.brand,.brand .ring,header nav,#main-nav > a::before,.tools-menu button::before{transition:none}}
+@media print{html body{display:block}header{position:static;translate:none;box-shadow:none}html body{padding-top:0}}
 .tools-menu{position:relative}
-.tools-menu button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit}
+.tools-menu button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;margin:0;padding-inline:0;font:inherit;color:inherit}
 .tools-menu button::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-bottom:3px}
 .tools-menu button[aria-expanded=true]{color:#226774}
-#tools-links{position:absolute;top:100%;left:0;z-index:100;background:white;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 22px #071e391a;padding:6px;width:max-content;max-width:90vw}
-#tools-links a{display:block;padding:9px 14px;text-align:left}
-#tools-links a:hover,#tools-links a:focus-visible{background:#edf5f5;color:#226774;text-decoration:none}
+#tools-links{position:absolute;top:100%;left:0;z-index:100;background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 34px -12px #071e3947;padding:6px;width:max-content;max-width:90vw}
+#tools-links a{display:block;border-radius:9px;text-decoration:none;padding:9px 14px;text-align:left}
+#tools-links a:hover,#tools-links a:focus-visible{background:#e6eef7;color:#294d72;text-decoration:none}
 #tool[hidden]{display:none}
 #tool:not([hidden]){display:block;width:100%;border:0}
-header,footer{background:white;text-align:left}
+body > main{flex:1 0 auto;width:100%;min-width:0}
+footer{text-align:left}
 footer{padding:32px 0;color:#435361;font-size:14px}
 main{border-bottom:1px solid var(--rule)}
 .nav-toggle{display:none}
 @media(max-width:850px){
-  header{gap:10px;padding:14px 0}
+  html{scroll-padding-top:64px}
+  html body{padding-top:88px}
+  header{gap:0 10px;top:10px;width:calc(100% - 20px);padding:8px 14px 8px 16px;border-radius:30px}
+  header:has(.nav-toggle[aria-expanded=true]){--glass:#f1f6fb;max-height:calc(100dvh - 20px);overflow-y:auto}
   header .brand{font-size:clamp(22px,6vw,27px);gap:9px}
   .nav-toggle:not([hidden]){display:grid;place-items:center;width:44px;height:44px;background:none;color:var(--ink);border:0;padding:0;cursor:pointer}
   .nav-toggle[aria-expanded=false] path:last-child,.nav-toggle[aria-expanded=true] path:first-child,
   .nav-toggle:not([hidden])[aria-expanded=false] + nav{display:none}
-  header #main-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;font-size:16px;border-top:1px solid var(--rule);padding-top:6px}
+  header #main-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;width:100%;font-size:16px;border-top:1px solid var(--rule);margin-top:6px;padding-block:6px}
   #main-nav > a,#main-nav .tools-menu button{display:flex;align-items:center;width:100%;min-height:44px}
-  #main-nav [aria-current=page]{color:#226774}
+  #main-nav > a::before,.tools-menu button::before{right:auto;width:52px;bottom:5px}
   #main-nav .tools-menu button{justify-content:space-between;padding-right:10px}
   #main-nav .tools-menu button[aria-expanded=true]::after{transform:rotate(225deg)}
   #tools-links{position:static;width:100%;border:0;box-shadow:none;background:#f3f7f7;padding:4px}
@@ -403,7 +446,9 @@ main{border-bottom:1px solid var(--rule)}
 </style>
 
 
-<link rel="stylesheet" href="/assets/theme.css?v=3">
+<link rel="stylesheet" href="/assets/theme.css?v=4">
+<link rel="stylesheet" href="/assets/effects.css?v=1">
+<script defer src="/assets/effects.js?v=1"></script>
 <script>
   /* Follows the light or dark setting of the device until the ring in the header is clicked. */
   function eckhardtDark() {
@@ -474,9 +519,9 @@ main{border-bottom:1px solid var(--rule)}
     })();
   </script>
   <button type="button" class="nav-toggle" hidden aria-controls="main-nav" aria-expanded="false" aria-label="Menu">
-    <svg aria-hidden="true" width="26" height="26" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <path d="M3 5h18M3 12h18M3 19h18"></path>
-      <path d="M5 5l14 14M19 5L5 19"></path>
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 5h18M3 12h18M3 19h18"/>
+      <path d="M5 5l14 14M19 5L5 19"/>
     </svg>
   </button>
   <nav id="main-nav" aria-label="Main">
@@ -544,10 +589,10 @@ main{border-bottom:1px solid var(--rule)}
       <a href="/blog/">News</a>
     
       
-      <a href="/join/">Join us</a>
+      <a href="/contact/">Contact</a>
     
       
-      <a href="/contact/">Contact</a>
+      <a class="join-button" href="/join/">Join us</a>
     
   </nav>
 </header>
@@ -606,7 +651,7 @@ main{border-bottom:1px solid var(--rule)}
 
   <article class="research-card" id="Matrix">
     <h2>Reactive Intermediates and Matrix Isolation Spectroscopy</h2>
-    <img src="/images/news38.webp" alt="EPR spectra shown on a monitor: resolved lines in solid para-hydrogen compared with one broad signal in argon" loading="lazy">
+    <div class="research-stage"><img src="/images/news38.webp" alt="EPR spectra shown on a monitor: resolved lines in solid para-hydrogen compared with one broad signal in argon" loading="lazy"></div>
     <p class="clip-text">Reactive intermediates play a key role in chemical reactions. To understand how these short-lived species influence reaction mechanisms, we trap carbenes, radicals, and nitrenes in solid matrices at cryogenic temperatures and study them using optical and vibrational spectroscopy.</p>
     <div class="card-more">
       <p>Solid <i>para</i>-hydrogen (<i>para</i>-H<sub>2</sub>) provides a particularly gentle environment that allows us to record high-resolution spectra. <br><br> A focus of our methods development is combining electron paramagnetic resonance (EPR) spectroscopy with matrix isolation. We designed and built an EPR setup for studying paramagnetic intermediates trapped in solid <i>para</i>-H<sub>2</sub>. With this setup, we resolved proton hyperfine splitting in the diphenylphosphinyl radical. We plan to expand the capabilities of our setup and develop new EPR methods to probe the electronic structure and spin dynamics of a wider range of reactive intermediates.</p>
@@ -726,7 +771,7 @@ main{border-bottom:1px solid var(--rule)}
 
   <article class="research-card" id="POC">
     <h2>Chemical Reactivity and Physical (In)Organic Chemistry</h2>
-    <img src="/images/QMT.webp" alt="Energy diagram: glycine imine rotamers interconvert thermally over a barrier or by quantum-mechanical tunneling through it" loading="lazy">
+    <div class="research-stage"><img src="/images/QMT.webp" alt="Energy diagram: glycine imine rotamers interconvert thermally over a barrier or by quantum-mechanical tunneling through it" loading="lazy"></div>
     <p class="clip-text">For a comprehensive understanding of chemical reactivity, experimental observations must be combined with and benchmarked against theory. Today, high-level computations for small molecules are highly reliable and often go hand in hand with experimental physical-organic measurements.</p>
     <div class="card-more">
       <p>At cryogenic temperatures, quantum-mechanical tunneling can dominate the reactivity of light particles and may even determine chemical selectivity. We investigate such effects not only in conventional low-temperature environments, but in particular in <i>para</i>-H<sub>2</sub> matrices, where quantum solvation effects provide an exceptionally weakly perturbing setting to probe intrinsic reaction dynamics.</p>
@@ -831,7 +876,7 @@ main{border-bottom:1px solid var(--rule)}
 
   <article class="research-card" id="Astro">
     <h2>Astro- and Prebiotic Chemistry</h2>
-    <img src="/images/Astro.webp" alt="Two ice-coated dust grains in space, with small molecules in the ice reacting to form larger ones" loading="lazy">
+    <div class="research-stage photo" style="--picture:url('/images/Astro.webp')"><img src="/images/Astro.webp" alt="Two ice-coated dust grains in space, with small molecules in the ice reacting to form larger ones" loading="lazy"></div>
     <p class="clip-text">Many reactive molecules have already been detected in the interstellar medium by microwave spectroscopy. Reactive imines are a particularly underexplored compound class, which are often short-lived under ambient terrestrial conditions but can be stabilized by the low temperatures and pressures in space.</p>
     <div class="card-more">
       <p>In interstellar environments, imines can form efficiently via barrierless gas-phase reactions and through UV-driven photochemistry in icy grain mantles. Because imines are key intermediates on chemical pathways toward more complex, biologically relevant compounds, understanding their formation, stability, and reactivity helps to constrain how prebiotic reaction networks may have operated in space and how they could have contributed to the chemical inventory of the early Earth.</p>
@@ -941,7 +986,7 @@ main{border-bottom:1px solid var(--rule)}
 
   <article class="research-card" id="31P">
     <h2>Phosphorus Chemistry</h2>
-    <img src="/images/31P.webp" alt="Interstellar glovebox chemistry: a glovebox in space beside a 31P label and small phosphorus-containing molecules" loading="lazy">
+    <div class="research-stage photo" style="--picture:url('/images/31P.webp')"><img src="/images/31P.webp" alt="Interstellar glovebox chemistry: a glovebox in space beside a 31P label and small phosphorus-containing molecules" loading="lazy"></div>
     <p class="clip-text">Elemental phosphorus mainly exists in two allotropes, white and red phosphorus, and is not found as a free element on Earth because of its high reactivity. Yet phosphorus is essential for life, largely through phosphates (PO<sub>4</sub><sup>3−</sup>), which are key components of DNA, RNA, ATP, and phospholipids.</p>
     <div class="card-more">
       <p>Air- and moisture-sensitive phosphorus species can be prepared under inert nitrogen or argon atmospheres using Schlenk techniques or directly inside a glovebox and analyzed by <sup>31</sup>P NMR spectroscopy as well as in single-crystal X-ray diffraction experiments. Motivated by the fact that phosphorus-bearing molecules (e.g., PN or PO) have been detected in space while often being inaccessible or unstable under standard laboratory conditions on Earth, we target the synthesis of simple phosphorus-containing molecules of astrochemical relevance, and we investigate their spectroscopic signatures and reactivity as model systems for phosphorus chemistry in cold interstellar environments. <br><br> This research is part of <a href="https://news.rub.de/presseinformationen/wissenschaft/2026-09-03-chemie-erc-starting-grant-fuer-andre-k-eckhardt"><sup>31</sup>PIRATE</a>, a project funded by a European Research Council (ERC) Starting Grant. We investigate whether reactive phosphorus compounds can form in interstellar ices and survive the transition into liquid water on the early Earth.</p>
@@ -1018,7 +1063,7 @@ main{border-bottom:1px solid var(--rule)}
     const before = card.getBoundingClientRect().top;
     set(card, open);
     // Keep the card in place while the others move. A closed card stays in view.
-    const top = open ? before : Math.max(before, 20);
+    const top = open ? before : Math.max(before, 90);
     scrollBy({top: card.getBoundingClientRect().top - top, behavior: 'instant'});
   }
 

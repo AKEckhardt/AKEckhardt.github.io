@@ -33,10 +33,6 @@ main > section.background:nth-of-type(even) {
   border-top: 1px solid var(--rule);
 }
 
-.lab-team h1 {
-  margin: 0 0 40px;
-}
-
 .back-to-team {
   display: block;
   text-align: left;
@@ -84,9 +80,9 @@ main > section.background:nth-of-type(even) {
   .lab-profile .member-sidebar {
     position: sticky;
     align-self: start;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
-    max-height: calc(100dvh - 2rem);
+    top: 84px;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
     overflow-y: auto;
     scrollbar-width: thin;
   }

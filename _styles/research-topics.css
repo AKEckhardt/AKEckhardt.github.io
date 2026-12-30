@@ -23,11 +23,49 @@
 .research-card h2 {
   font-size: 21px;
 }
-main .research-card > img {
+.research-card {
+  /* All pictures have the same frame. Photos fill it with a soft copy of themselves. */
+}
+.research-card .research-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 300px;
+  margin: 10px 0 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+@media (max-width: 500px) {
+  .research-card .research-stage {
+    height: 240px;
+  }
+}
+.research-card .research-stage.photo {
+  background: #05070c;
+}
+.research-card .research-stage.photo::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  background: var(--picture) center / cover;
+  filter: blur(18px) brightness(0.6);
+  translate: 0 var(--way, 0);
+}
+main .research-card .research-stage img {
+  position: relative;
   width: 100%;
-  height: 230px;
-  margin: 8px 0 18px;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
   object-fit: contain;
+}
+main .research-card .research-stage.photo img {
+  width: auto;
+  margin-inline: auto;
+  padding: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
 }
 .research-card p {
   margin: 0;
