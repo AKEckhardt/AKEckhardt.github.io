@@ -49,7 +49,7 @@ html[data-dark="true"] main :is(.grid a,.news-tiles article,.research-card,.memb
 @media(max-width:850px){.intro-glow i:nth-child(1){opacity:.55}}
 /* Text on the petrol of titles and footer */
 html[data-dark] footer{color:#1f3548}
-html[data-dark] .profile-heading > :is(.back-to-team,.tool-open){color:#0f434d}
+html[data-dark] .profile-heading > :is(.back-to-team,.tool-open){color:var(--link-band,#1d3a58)}
 html[data-dark="true"] footer{color:#edf3f6}
 html[data-dark="true"] .profile-heading > :is(.back-to-team,.tool-open){color:#d2eff2}
 html[data-dark="true"] footer a:hover{color:#d2eff2}

@@ -175,7 +175,7 @@ permalink: "/assets/converter/"
     .hint.compact{margin-top:0;}
 
     .labelLink{display:inline-flex; align-items:center; gap:8px; cursor:pointer;}
-    .labelLink .tag{font-size:11px; color:var(--accent); border:1px solid rgba(34,103,116,.25); padding:2px 6px; border-radius:999px; background:#eef5ff}
+    .labelLink .tag{font-size:11px; color:var(--accent); border:1px solid rgba(var(--link-rgb,41,77,114),.25); padding:2px 6px; border-radius:999px; background:#eef5ff}
     .modal{position:fixed; inset:0; display:none; z-index:50;}
     .modal .backdrop{position:absolute; inset:0; background:rgba(17,24,39,.45);}
     .modal .box{position:relative; max-width:860px; margin:60px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:14px 14px 12px;}
@@ -342,7 +342,7 @@ permalink: "/assets/converter/"
 
 
   </style>
-<link rel="stylesheet" href="../tool-theme.css?v=5"><script src="../tool-dark.js?v=1"></script>
+<link rel="stylesheet" href="../tool-theme.css?v=6"><script src="../tool-dark.js?v=1"></script>
 <script>document.documentElement.dataset.tool="converter";if(self!==top)document.documentElement.classList.add("embedded")</script>
 </head>
 <body>
@@ -2002,7 +2002,7 @@ function buildSVGPlot(plot, onZoom, onReset){
         const y1 = yMap(hh);
         ln.setAttribute("y1",y0); ln.setAttribute("y2",y1);
       }
-      ln.setAttribute("stroke","rgba(34,103,116,0.55)");
+      ln.setAttribute("stroke","rgba(41,77,114,0.55)");
       ln.setAttribute("stroke-width","1");
       g.appendChild(ln);
     }
@@ -2081,8 +2081,8 @@ function buildSVGPlot(plot, onZoom, onReset){
   svg.appendChild(hline);
 
   const selRect = document.createElementNS(svg.namespaceURI,"rect");
-  selRect.setAttribute("fill","rgba(34,103,116,0.12)");
-  selRect.setAttribute("stroke","rgba(34,103,116,0.85)");
+  selRect.setAttribute("fill","rgba(41,77,114,0.12)");
+  selRect.setAttribute("stroke","rgba(41,77,114,0.85)");
   selRect.setAttribute("stroke-width","1");
   selRect.setAttribute("visibility","hidden");
   svg.appendChild(selRect);

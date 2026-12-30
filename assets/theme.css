@@ -7,7 +7,7 @@
 html[data-dark="true"] .ring .right{opacity:.24}
 html[data-dark="true"] .ring .right + .right{opacity:.42}
 @media(prefers-reduced-motion:reduce){.ring .right{transition:none}}
-.brand a:hover{color:#287480;text-decoration:underline;text-underline-offset:5px}
+.brand a:hover{color:var(--link-over,#3a6795);text-decoration:underline;text-underline-offset:5px}
 
 html[data-dark="true"]{
   color-scheme:dark;
@@ -16,6 +16,8 @@ html[data-dark="true"]{
   --primary:#7fc1ca; --secondary:#639ca6; --text:#e9eff3;
   --background:#0e1826; --background-alt:#152233; --light-gray:#2c3d4f; --gray:#93a2af; --dark-gray:#b9c5cf; --overlay:#00000060;
   background:#0e1826;
+  /* Blue links belong to the light page only. These keep the few places without a dark colour of their own. */
+  --link:#226774; --link-over:#287480; --link-band:#0f434d; --tint-a:#e8f1f1; --tint-b:#e2eeec; --tint-c:#f5f8f8; --tint-d:#f3f7f7; --tint-e:#dceceb;
 }
 html[data-dark="true"] :is(body,footer,main > section.background){background:var(--page)}
 html[data-dark="true"] footer{color:var(--copy)}
